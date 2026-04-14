@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
-import { Youtube, Search, ExternalLink, Mail } from "lucide-react";
+import { Youtube, Search, ExternalLink, Mail, AtSign } from "lucide-react";
 
+import bannerImg from "@/assets/banner.png";
 import design1 from "@/assets/projects/design-1.png";
 import design2 from "@/assets/projects/design-2.png";
 import design3 from "@/assets/projects/design-3.png";
@@ -25,6 +26,18 @@ const designProjects = [
   { title: "Lavalink Music Bot", image: design5 },
 ];
 
+const allProjects = [
+  ...webProjects.map((p) => ({ ...p, type: "web" as const })),
+  ...designProjects.map((p) => ({ ...p, type: "design" as const, url: undefined })),
+];
+
+const STATUS_COLORS: Record<string, string> = {
+  online: "#43b581",
+  idle: "#faa61a",
+  dnd: "#f04747",
+  offline: "#747f8d",
+};
+
 function DiscordIcon({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="currentColor">
@@ -35,23 +48,27 @@ function DiscordIcon({ className }: { className?: string }) {
 
 export default function ProfilePage() {
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+  const [discordStatus, setDiscordStatus] = useState<string>("offline");
   const [activeTab, setActiveTab] = useState("Home");
   const [sortCategory, setSortCategory] = useState<"web" | "designs">("web");
   const [searchQuery, setSearchQuery] = useState("");
   const [showSearch, setShowSearch] = useState(false);
+  const [homeSearch, setHomeSearch] = useState("");
+  const [showHomeSearch, setShowHomeSearch] = useState(false);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   useEffect(() => {
     fetch(`https://api.lanyard.rest/v1/users/${DISCORD_USER_ID}`)
       .then((res) => res.json())
       .then((data) => {
-        if (data.success && data.data?.discord_user) {
+        if (data.success && data.data) {
           const user = data.data.discord_user;
           const avatar = user.avatar;
           if (avatar) {
             const ext = avatar.startsWith("a_") ? "gif" : "png";
             setAvatarUrl(`https://cdn.discordapp.com/avatars/${DISCORD_USER_ID}/${avatar}.${ext}?size=256`);
           }
+          setDiscordStatus(data.data.discord_status || "offline");
         }
       })
       .catch(() => {});
@@ -71,6 +88,15 @@ export default function ProfilePage() {
     );
   }, [searchQuery]);
 
+  const homeSearchResults = useMemo(() => {
+    if (!homeSearch) return [];
+    return allProjects.filter((p) =>
+      p.title.toLowerCase().includes(homeSearch.toLowerCase())
+    );
+  }, [homeSearch]);
+
+  const statusColor = STATUS_COLORS[discordStatus] || STATUS_COLORS.offline;
+
   const tabs = [
     { label: "Home", id: "Home" },
     { label: "Projects", id: "Projects" },
@@ -82,20 +108,32 @@ export default function ProfilePage() {
     <div className="min-h-screen bg-background">
       {/* Banner */}
       <div className="relative h-48 sm:h-56 overflow-hidden bg-card">
-        <div className="absolute inset-0 bg-gradient-to-br from-muted/50 via-background to-muted/30" />
-        <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
+        <img
+          src={bannerImg}
+          alt="Banner"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
       </div>
 
       {/* Profile Section */}
       <div className="relative max-w-2xl mx-auto px-4 -mt-16">
-        {/* Avatar */}
+        {/* Avatar with status */}
         <div className="flex justify-center">
-          <div className="w-28 h-28 rounded-full border-4 border-background overflow-hidden bg-card">
-            {avatarUrl ? (
-              <img src={avatarUrl} alt="Ayliee" className="w-full h-full object-cover" />
-            ) : (
-              <div className="w-full h-full bg-muted animate-pulse" />
-            )}
+          <div className="relative">
+            <div className="w-28 h-28 rounded-full border-4 border-background overflow-hidden bg-card">
+              {avatarUrl ? (
+                <img src={avatarUrl} alt="Ayliee" className="w-full h-full object-cover" />
+              ) : (
+                <div className="w-full h-full bg-muted animate-pulse" />
+              )}
+            </div>
+            {/* Discord status indicator */}
+            <span
+              className="absolute bottom-1 right-1 w-5 h-5 rounded-full border-[3px] border-background"
+              style={{ backgroundColor: statusColor }}
+              title={discordStatus}
+            />
           </div>
         </div>
 
@@ -122,7 +160,7 @@ export default function ProfilePage() {
             href={DISCORD_LINK}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center w-full py-3.5 rounded-xl bg-primary text-primary-foreground font-semibold text-base hover:opacity-90 transition-opacity"
+            className="flex items-center justify-center w-full py-3.5 rounded-xl bg-primary text-primary-foreground font-semibold text-base hover:opacity-90 transition-opacity border border-border"
           >
             Join Discord
           </a>
@@ -136,12 +174,22 @@ export default function ProfilePage() {
           </a>
         </div>
 
-        {/* Social Icons */}
+        {/* Social Icons with hover glow + zoom */}
         <div className="flex items-center justify-center gap-5 mt-5">
-          <a href={YOUTUBE_LINK} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
+          <a
+            href={YOUTUBE_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-muted-foreground hover:text-foreground transition-all duration-200 hover:scale-125 hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.4)]"
+          >
             <Youtube className="w-7 h-7" />
           </a>
-          <a href={DISCORD_LINK} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
+          <a
+            href={DISCORD_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-muted-foreground hover:text-foreground transition-all duration-200 hover:scale-125 hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.4)]"
+          >
             <DiscordIcon className="w-7 h-7" />
           </a>
         </div>
@@ -169,11 +217,71 @@ export default function ProfilePage() {
         {/* Tab Content */}
         <div className="py-8">
           {activeTab === "Home" && (
-            <div className="text-center">
+            <div className="text-center space-y-4">
               <h2 className="text-xl font-bold text-foreground">Welcome!</h2>
-              <p className="mt-3 text-muted-foreground text-sm">
+              <p className="text-muted-foreground text-sm">
                 Check out my projects, or get in touch via the Contact tab.
               </p>
+
+              {/* Home search */}
+              <div className="max-w-sm mx-auto mt-4">
+                {showHomeSearch ? (
+                  <div className="flex items-center bg-card border border-border rounded-lg">
+                    <Search className="w-4 h-4 text-muted-foreground ml-3" />
+                    <input
+                      type="text"
+                      placeholder="Search projects..."
+                      value={homeSearch}
+                      onChange={(e) => setHomeSearch(e.target.value)}
+                      onBlur={() => { if (!homeSearch) setShowHomeSearch(false); }}
+                      autoFocus
+                      className="w-full bg-transparent px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground outline-none"
+                    />
+                  </div>
+                ) : (
+                  <button
+                    onClick={() => setShowHomeSearch(true)}
+                    className="flex items-center gap-2 mx-auto px-4 py-2.5 text-sm text-muted-foreground hover:text-foreground bg-card border border-border rounded-lg transition-colors"
+                  >
+                    <Search className="w-4 h-4" />
+                    Search Projects
+                  </button>
+                )}
+
+                {/* Home search results */}
+                {homeSearch && homeSearchResults.length > 0 && (
+                  <div className="mt-3 space-y-2 text-left">
+                    {homeSearchResults.map((p) => (
+                      <div key={p.title}>
+                        {p.type === "web" && p.url ? (
+                          <a
+                            href={p.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center justify-between p-3 rounded-xl bg-card border border-border hover:border-accent/30 transition-colors group"
+                          >
+                            <span className="font-medium text-foreground text-sm">{p.title}</span>
+                            <ExternalLink className="w-4 h-4 text-muted-foreground" />
+                          </a>
+                        ) : (
+                          <button
+                            onClick={() => {
+                              if ("image" in p) setSelectedImage(p.image);
+                            }}
+                            className="w-full text-left p-3 rounded-xl bg-card border border-border hover:border-accent/30 transition-colors"
+                          >
+                            <span className="font-medium text-foreground text-sm">{p.title}</span>
+                            <span className="text-xs text-muted-foreground ml-2">Design</span>
+                          </button>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {homeSearch && homeSearchResults.length === 0 && (
+                  <p className="text-muted-foreground text-sm mt-3">No projects found.</p>
+                )}
+              </div>
             </div>
           )}
 
@@ -181,7 +289,6 @@ export default function ProfilePage() {
             <div>
               {/* Search & Sort Bar */}
               <div className="flex items-center gap-3 mb-6">
-                {/* Sort buttons */}
                 <div className="flex rounded-lg border border-border overflow-hidden">
                   <button
                     onClick={() => setSortCategory("web")}
@@ -205,7 +312,6 @@ export default function ProfilePage() {
                   </button>
                 </div>
 
-                {/* Search */}
                 <div className="flex-1 relative">
                   {showSearch ? (
                     <div className="flex items-center bg-card border border-border rounded-lg">
@@ -232,7 +338,6 @@ export default function ProfilePage() {
                 </div>
               </div>
 
-              {/* Web Projects */}
               {sortCategory === "web" && (
                 <div className="space-y-3">
                   {filteredWebProjects.length === 0 ? (
@@ -259,7 +364,6 @@ export default function ProfilePage() {
                 </div>
               )}
 
-              {/* Design Projects */}
               {sortCategory === "designs" && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {filteredDesignProjects.length === 0 ? (
@@ -288,12 +392,27 @@ export default function ProfilePage() {
           )}
 
           {activeTab === "Contact" && (
-            <div className="text-center space-y-4">
+            <div className="text-center space-y-6">
               <Mail className="w-10 h-10 text-muted-foreground mx-auto" />
               <h2 className="text-xl font-bold text-foreground">Get in Touch</h2>
-              <p className="text-muted-foreground text-sm max-w-sm mx-auto">
-                Want to work together or have a question? Reach out via Discord!
-              </p>
+              <div className="space-y-3 max-w-sm mx-auto">
+                <div className="flex items-center gap-3 p-4 rounded-xl bg-card border border-border">
+                  <DiscordIcon className="w-5 h-5 text-muted-foreground shrink-0" />
+                  <div className="text-left">
+                    <p className="text-xs text-muted-foreground">Discord</p>
+                    <p className="text-sm font-medium text-foreground">aliyie</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3 p-4 rounded-xl bg-card border border-border">
+                  <AtSign className="w-5 h-5 text-muted-foreground shrink-0" />
+                  <div className="text-left">
+                    <p className="text-xs text-muted-foreground">Email</p>
+                    <a href="mailto:arcticayl@gmail.com" className="text-sm font-medium text-foreground hover:text-accent transition-colors">
+                      arcticayl@gmail.com
+                    </a>
+                  </div>
+                </div>
+              </div>
               <a
                 href={DISCORD_LINK}
                 target="_blank"
@@ -307,11 +426,24 @@ export default function ProfilePage() {
           )}
 
           {activeTab === "About" && (
-            <div className="text-center space-y-3">
+            <div className="text-center space-y-4">
               <h2 className="text-xl font-bold text-foreground">About Me</h2>
               <p className="text-muted-foreground text-sm max-w-md mx-auto leading-relaxed">
-                I'm Ayliee — a graphic designer, web developer, and Minecraft developer with 4 years of experience. I create Discord bots, design banners and thumbnails, and build modern web applications.
+                I'm Ayliee — a 20-year-old graphic designer, web developer, and Minecraft developer with 4 years of experience. I create Discord bots, design banners and thumbnails, and build modern web applications.
               </p>
+              <div className="max-w-md mx-auto">
+                <h3 className="text-sm font-semibold text-foreground mb-3">Skills & Tools</h3>
+                <div className="flex flex-wrap justify-center gap-2">
+                  {["TypeScript", "React", "Node.js", "JavaScript", "HTML", "CSS", "YML", "AI Development", "Alight Motion", "Pixel Lab", "Lightroom"].map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-3 py-1.5 text-xs font-medium rounded-full bg-card border border-border text-muted-foreground"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
           )}
         </div>
