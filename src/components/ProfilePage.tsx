@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useRef } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Youtube, Search, ExternalLink, Mail, AtSign } from "lucide-react";
 import WeatherWidget from "./WeatherWidget";
 import MusicPlayer from "./MusicPlayer";
