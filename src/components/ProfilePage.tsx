@@ -1,6 +1,8 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { Youtube, Search, ExternalLink, Mail, AtSign } from "lucide-react";
-
+import WeatherWidget from "./WeatherWidget";
+import MusicPlayer from "./MusicPlayer";
+import DiscordActivity from "./DiscordActivity";
 import bannerImg from "@/assets/banner.png";
 import design1 from "@/assets/projects/design-1.png";
 import design2 from "@/assets/projects/design-2.png";
