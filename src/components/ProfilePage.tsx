@@ -88,13 +88,6 @@ export default function ProfilePage() {
     );
   }, [searchQuery]);
 
-  const homeSearchResults = useMemo(() => {
-    if (!homeSearch) return [];
-    return allProjects.filter((p) =>
-      p.title.toLowerCase().includes(homeSearch.toLowerCase())
-    );
-  }, [homeSearch]);
-
   const statusColor = STATUS_COLORS[discordStatus] || STATUS_COLORS.offline;
 
   const tabs = [
