@@ -3,6 +3,7 @@ import { Youtube, Search, ExternalLink, Mail, AtSign } from "lucide-react";
 import WeatherWidget from "./WeatherWidget";
 import MusicPlayer from "./MusicPlayer";
 import DiscordActivity from "./DiscordActivity";
+import { HoverBorderGradient } from "./ui/hover-border-gradient";
 import bannerImg from "@/assets/banner.png";
 import design1 from "@/assets/projects/design-1.png";
 import design2 from "@/assets/projects/design-2.png";
@@ -28,7 +29,6 @@ const designProjects = [
   { title: "Lavalink Music Bot", image: design5 },
 ];
 
-
 const STATUS_COLORS: Record<string, string> = {
   online: "#43b581",
   idle: "#faa61a",
@@ -46,6 +46,7 @@ function DiscordIcon({ className }: { className?: string }) {
 
 export default function ProfilePage() {
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+  const [decorationUrl, setDecorationUrl] = useState<string | null>(null);
   const [discordStatus, setDiscordStatus] = useState<string>("offline");
   const [activeTab, setActiveTab] = useState("Home");
   const [sortCategory, setSortCategory] = useState<"web" | "designs">("web");
@@ -63,6 +64,12 @@ export default function ProfilePage() {
           if (avatar) {
             const ext = avatar.startsWith("a_") ? "gif" : "png";
             setAvatarUrl(`https://cdn.discordapp.com/avatars/${DISCORD_USER_ID}/${avatar}.${ext}?size=256`);
+          }
+          // Fetch avatar decoration
+          if (user.avatar_decoration_data?.asset) {
+            const asset = user.avatar_decoration_data.asset;
+            const decoExt = asset.startsWith("a_") ? "png" : "png";
+            setDecorationUrl(`https://cdn.discordapp.com/avatar-decoration-presets/${asset}.${decoExt}?size=256&passthrough=true`);
           }
           setDiscordStatus(data.data.discord_status || "offline");
         }
@@ -107,9 +114,17 @@ export default function ProfilePage() {
 
       {/* Profile Section */}
       <div className="relative max-w-2xl mx-auto px-4 -mt-16">
-        {/* Avatar with status */}
+        {/* Avatar with decoration and status */}
         <div className="flex justify-center">
           <div className="relative">
+            {/* Avatar decoration (behind + around) */}
+            {decorationUrl && (
+              <img
+                src={decorationUrl}
+                alt="Profile decoration"
+                className="absolute inset-0 w-[140%] h-[140%] -top-[20%] -left-[20%] object-contain pointer-events-none z-20"
+              />
+            )}
             <div className="w-28 h-28 rounded-full border-4 border-background overflow-hidden bg-card">
               {avatarUrl ? (
                 <img src={avatarUrl} alt="Ayliee" className="w-full h-full object-cover" />
@@ -119,7 +134,7 @@ export default function ProfilePage() {
             </div>
             {/* Discord status indicator */}
             <span
-              className="absolute bottom-1 right-1 w-5 h-5 rounded-full border-[3px] border-background"
+              className="absolute bottom-1 right-1 w-5 h-5 rounded-full border-[3px] border-background z-30"
               style={{ backgroundColor: statusColor }}
               title={discordStatus}
             />
@@ -149,15 +164,21 @@ export default function ProfilePage() {
             href={DISCORD_LINK}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center w-full py-3.5 rounded-xl bg-primary text-primary-foreground font-semibold text-base hover:opacity-90 transition-opacity border border-border"
+            className="block"
           >
-            Join Discord
+            <HoverBorderGradient
+              as="div"
+              containerClassName="w-full"
+              className="bg-primary text-primary-foreground"
+            >
+              Join Discord
+            </HoverBorderGradient>
           </a>
           <a
             href={YOUTUBE_LINK}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center w-full py-3.5 rounded-xl bg-secondary text-secondary-foreground font-semibold text-base border border-border hover:bg-muted transition-colors"
+            className="flex items-center justify-center w-full py-3.5 rounded-xl bg-secondary text-secondary-foreground font-semibold text-base border border-border/60 hover:bg-muted transition-colors"
           >
             Subscribe To Youtube
           </a>
@@ -215,17 +236,12 @@ export default function ProfilePage() {
 
               {/* Bento Grid */}
               <div className="grid grid-cols-2 gap-3 mt-6" style={{ gridAutoRows: "minmax(0, 1fr)" }}>
-                {/* Weather - square */}
                 <div className="col-span-1 row-span-1 aspect-square">
                   <WeatherWidget />
                 </div>
-
-                {/* Music Player - vertical rectangle */}
                 <div className="col-span-1 row-span-2">
                   <MusicPlayer />
                 </div>
-
-                {/* Discord Activity - horizontal (fills remaining space) */}
                 <div className="col-span-1 row-span-1">
                   <DiscordActivity />
                 </div>
@@ -235,7 +251,6 @@ export default function ProfilePage() {
 
           {activeTab === "Projects" && (
             <div>
-              {/* Search & Sort Bar */}
               <div className="flex items-center gap-3 mb-6">
                 <div className="flex rounded-lg border border-border overflow-hidden">
                   <button
