@@ -55,8 +55,6 @@ export default function ProfilePage() {
   const [sortCategory, setSortCategory] = useState<"web" | "designs">("web");
   const [searchQuery, setSearchQuery] = useState("");
   const [showSearch, setShowSearch] = useState(false);
-  const [homeSearch, setHomeSearch] = useState("");
-  const [showHomeSearch, setShowHomeSearch] = useState(false);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   useEffect(() => {
