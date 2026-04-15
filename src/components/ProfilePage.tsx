@@ -28,10 +28,6 @@ const designProjects = [
   { title: "Lavalink Music Bot", image: design5 },
 ];
 
-const allProjects = [
-  ...webProjects.map((p) => ({ ...p, type: "web" as const })),
-  ...designProjects.map((p) => ({ ...p, type: "design" as const, url: undefined })),
-];
 
 const STATUS_COLORS: Record<string, string> = {
   online: "#43b581",
