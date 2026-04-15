@@ -141,7 +141,7 @@ export default function ProfilePage() {
 
         {/* Name & Bio */}
         <div className="text-center mt-4">
-          <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Ayliee</h1>
+          <h1 className="text-2xl sm:text-3xl font-retro text-foreground">Ayliee</h1>
           <p className="mt-2 text-muted-foreground text-sm sm:text-base max-w-md mx-auto">
             Hii! I'm a graphic designer, web & minecraft developer with 4 yrs of exp.
           </p>
@@ -217,72 +217,31 @@ export default function ProfilePage() {
         </div>
 
         {/* Tab Content */}
-        <div className="py-8">
+        <div className="py-8" key={activeTab}>
+          <div className="tab-content-enter">
           {activeTab === "Home" && (
-            <div className="text-center space-y-4">
-              <h2 className="text-xl font-bold text-foreground">Welcome!</h2>
-              <p className="text-muted-foreground text-sm">
+            <div className="space-y-4">
+              <h2 className="text-xl font-bold text-foreground text-center">Welcome!</h2>
+              <p className="text-muted-foreground text-sm text-center">
                 Check out my projects, or get in touch via the Contact tab.
               </p>
 
-              {/* Home search */}
-              <div className="max-w-sm mx-auto mt-4">
-                {showHomeSearch ? (
-                  <div className="flex items-center bg-card border border-border rounded-lg">
-                    <Search className="w-4 h-4 text-muted-foreground ml-3" />
-                    <input
-                      type="text"
-                      placeholder="Search projects..."
-                      value={homeSearch}
-                      onChange={(e) => setHomeSearch(e.target.value)}
-                      onBlur={() => { if (!homeSearch) setShowHomeSearch(false); }}
-                      autoFocus
-                      className="w-full bg-transparent px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground outline-none"
-                    />
-                  </div>
-                ) : (
-                  <button
-                    onClick={() => setShowHomeSearch(true)}
-                    className="flex items-center gap-2 mx-auto px-4 py-2.5 text-sm text-muted-foreground hover:text-foreground bg-card border border-border rounded-lg transition-colors"
-                  >
-                    <Search className="w-4 h-4" />
-                    Search Projects
-                  </button>
-                )}
+              {/* Bento Grid */}
+              <div className="grid grid-cols-2 gap-3 mt-6" style={{ gridAutoRows: "minmax(0, 1fr)" }}>
+                {/* Weather - square */}
+                <div className="col-span-1 row-span-1 aspect-square">
+                  <WeatherWidget />
+                </div>
 
-                {/* Home search results */}
-                {homeSearch && homeSearchResults.length > 0 && (
-                  <div className="mt-3 space-y-2 text-left">
-                    {homeSearchResults.map((p) => (
-                      <div key={p.title}>
-                        {p.type === "web" && p.url ? (
-                          <a
-                            href={p.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center justify-between p-3 rounded-xl bg-card border border-border hover:border-accent/30 transition-colors group"
-                          >
-                            <span className="font-medium text-foreground text-sm">{p.title}</span>
-                            <ExternalLink className="w-4 h-4 text-muted-foreground" />
-                          </a>
-                        ) : (
-                          <button
-                            onClick={() => {
-                              if ("image" in p) setSelectedImage(p.image);
-                            }}
-                            className="w-full text-left p-3 rounded-xl bg-card border border-border hover:border-accent/30 transition-colors"
-                          >
-                            <span className="font-medium text-foreground text-sm">{p.title}</span>
-                            <span className="text-xs text-muted-foreground ml-2">Design</span>
-                          </button>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                )}
-                {homeSearch && homeSearchResults.length === 0 && (
-                  <p className="text-muted-foreground text-sm mt-3">No projects found.</p>
-                )}
+                {/* Music Player - vertical rectangle */}
+                <div className="col-span-1 row-span-2">
+                  <MusicPlayer />
+                </div>
+
+                {/* Discord Activity - horizontal (fills remaining space) */}
+                <div className="col-span-1 row-span-1">
+                  <DiscordActivity />
+                </div>
               </div>
             </div>
           )}
