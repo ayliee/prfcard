@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Cloud, Sun, CloudRain, CloudSnow, CloudLightning, Wind } from "lucide-react";
+import { Cloud, Sun, CloudRain, CloudSnow, CloudLightning } from "lucide-react";
 
 interface WeatherData {
   temp: string;
@@ -15,6 +15,9 @@ const weatherIcons: Record<string, typeof Sun> = {
   "Partly cloudy": Cloud,
   Cloudy: Cloud,
   Overcast: Cloud,
+  Haze: Cloud,
+  Mist: Cloud,
+  Fog: Cloud,
   Rain: CloudRain,
   "Light rain": CloudRain,
   "Heavy rain": CloudRain,
@@ -26,7 +29,7 @@ export default function WeatherWidget() {
   const [weather, setWeather] = useState<WeatherData | null>(null);
 
   useEffect(() => {
-    fetch("https://wttr.in/Pakistan?format=j1")
+    fetch("https://wttr.in/Lahore?format=j1")
       .then((res) => res.json())
       .then((data) => {
         const current = data.current_condition?.[0];
@@ -34,7 +37,7 @@ export default function WeatherWidget() {
           setWeather({
             temp: current.temp_C,
             condition: current.weatherDesc?.[0]?.value || "Unknown",
-            location: "Pakistan",
+            location: "Lahore",
             humidity: current.humidity,
             wind: current.windspeedKmph,
           });
@@ -52,7 +55,7 @@ export default function WeatherWidget() {
         <>
           <div className="flex items-start justify-between relative z-10">
             <div>
-              <p className="text-xs text-muted-foreground">Pakistan</p>
+              <p className="text-xs text-muted-foreground">Lahore</p>
               <p className="text-3xl font-bold text-foreground mt-1">{weather.temp}°C</p>
             </div>
             <IconComponent className="w-8 h-8 text-muted-foreground" />

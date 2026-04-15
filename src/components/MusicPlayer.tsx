@@ -1,68 +1,88 @@
 import { useState, useRef, useEffect } from "react";
 import { Play, Pause, SkipBack, SkipForward } from "lucide-react";
+import coverImg from "@/assets/moonlight-cover.jpeg";
 
 const SONG = {
   title: "Moonlight",
   artist: "XXXTENTACION",
-  coverUrl: "https://i.scdn.co/image/ab67616d0000b273c1c1a4b0484390289ae4e30b",
+  audioUrl: "/moonlight.mp3",
 };
 
 export default function MusicPlayer() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const [duration, setDuration] = useState(0);
+  const [currentTime, setCurrentTime] = useState(0);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    if (isPlaying) {
-      intervalRef.current = setInterval(() => {
-        setProgress((prev) => {
-          if (prev >= 100) {
-            setIsPlaying(false);
-            return 0;
-          }
-          return prev + 0.5;
-        });
-      }, 500);
-    } else if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-    }
+    const audio = new Audio(SONG.audioUrl);
+    audioRef.current = audio;
+
+    audio.addEventListener("loadedmetadata", () => setDuration(audio.duration));
+    audio.addEventListener("timeupdate", () => {
+      setCurrentTime(audio.currentTime);
+      if (audio.duration) setProgress((audio.currentTime / audio.duration) * 100);
+    });
+    audio.addEventListener("ended", () => {
+      setIsPlaying(false);
+      setProgress(0);
+      setCurrentTime(0);
+    });
+
     return () => {
-      if (intervalRef.current) clearInterval(intervalRef.current);
+      audio.pause();
+      audio.src = "";
     };
-  }, [isPlaying]);
+  }, []);
+
+  const togglePlay = () => {
+    if (!audioRef.current) return;
+    if (isPlaying) {
+      audioRef.current.pause();
+    } else {
+      audioRef.current.play();
+    }
+    setIsPlaying(!isPlaying);
+  };
+
+  const formatTime = (t: number) => {
+    const m = Math.floor(t / 60);
+    const s = Math.floor(t % 60);
+    return `${m}:${s.toString().padStart(2, "0")}`;
+  };
+
+  const handleSeek = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!audioRef.current || !duration) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const ratio = (e.clientX - rect.left) / rect.width;
+    audioRef.current.currentTime = ratio * duration;
+  };
 
   return (
     <div className="h-full bg-card rounded-2xl p-4 border border-border flex flex-col justify-between overflow-hidden">
-      {/* Album art */}
-      <div className="w-full aspect-video rounded-xl overflow-hidden mb-3">
-        <img
-          src={SONG.coverUrl}
-          alt={SONG.title}
-          className="w-full h-full object-cover"
-        />
+      <div className="w-full aspect-square rounded-xl overflow-hidden mb-3">
+        <img src={coverImg} alt={SONG.title} className="w-full h-full object-cover" />
       </div>
-
-      {/* Song info */}
       <div className="mb-2">
         <h4 className="text-sm font-semibold text-foreground truncate">{SONG.title}</h4>
         <p className="text-xs text-muted-foreground truncate">{SONG.artist}</p>
       </div>
-
-      {/* Progress bar */}
-      <div className="w-full h-1 bg-muted rounded-full mb-3 overflow-hidden">
-        <div
-          className="h-full bg-foreground rounded-full transition-all duration-300"
-          style={{ width: `${progress}%` }}
-        />
+      <div className="mb-1">
+        <div className="w-full h-1 bg-muted rounded-full overflow-hidden cursor-pointer" onClick={handleSeek}>
+          <div className="h-full bg-foreground rounded-full transition-all duration-150" style={{ width: `${progress}%` }} />
+        </div>
+        <div className="flex justify-between text-[10px] text-muted-foreground mt-1">
+          <span>{formatTime(currentTime)}</span>
+          <span>{formatTime(duration)}</span>
+        </div>
       </div>
-
-      {/* Controls */}
       <div className="flex items-center justify-center gap-4">
         <button className="text-muted-foreground hover:text-foreground transition-colors">
           <SkipBack className="w-4 h-4" />
         </button>
         <button
-          onClick={() => setIsPlaying(!isPlaying)}
+          onClick={togglePlay}
           className="w-10 h-10 rounded-full bg-foreground text-background flex items-center justify-center hover:opacity-90 transition-opacity"
         >
           {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
