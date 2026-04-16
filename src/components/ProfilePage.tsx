@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
-import { Youtube, Search, ExternalLink, Mail, AtSign } from "lucide-react";
+import { Youtube, Search, ExternalLink, Mail, AtSign, Copy, Check } from "lucide-react";
 import WeatherWidget from "./WeatherWidget";
 import MusicPlayer from "./MusicPlayer";
 import DiscordActivity from "./DiscordActivity";
@@ -14,6 +14,8 @@ import design5 from "@/assets/projects/design-5.jpg";
 const DISCORD_USER_ID = "544047377540186114";
 const DISCORD_LINK = "https://discord.gg/aerox";
 const YOUTUBE_LINK = "https://youtube.com/@aeroxdevs";
+
+const BIO_TEXT = "Hii! I'm a graphic designer, web & minecraft developer with 4 yrs of exp.";
 
 const webProjects = [
   { title: "Ina Site", url: "https://inasite.in", description: "Web project" },
@@ -44,6 +46,33 @@ function DiscordIcon({ className }: { className?: string }) {
   );
 }
 
+function TypingBio() {
+  const [displayText, setDisplayText] = useState("");
+  const [showCursor, setShowCursor] = useState(true);
+
+  useEffect(() => {
+    let i = 0;
+    const interval = setInterval(() => {
+      if (i < BIO_TEXT.length) {
+        setDisplayText(BIO_TEXT.slice(0, i + 1));
+        i++;
+      } else {
+        clearInterval(interval);
+        // Keep cursor blinking for a bit then hide
+        setTimeout(() => setShowCursor(false), 2000);
+      }
+    }, 40);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <p className="mt-2 text-muted-foreground text-sm sm:text-base max-w-md mx-auto">
+      {displayText}
+      {showCursor && <span className="inline-block w-0.5 h-4 bg-muted-foreground ml-0.5 animate-pulse align-middle" />}
+    </p>
+  );
+}
+
 export default function ProfilePage() {
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
   const [decorationUrl, setDecorationUrl] = useState<string | null>(null);
@@ -53,6 +82,7 @@ export default function ProfilePage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [showSearch, setShowSearch] = useState(false);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const [copiedId, setCopiedId] = useState(false);
 
   useEffect(() => {
     fetch(`https://api.lanyard.rest/v1/users/${DISCORD_USER_ID}`)
@@ -65,11 +95,9 @@ export default function ProfilePage() {
             const ext = avatar.startsWith("a_") ? "gif" : "png";
             setAvatarUrl(`https://cdn.discordapp.com/avatars/${DISCORD_USER_ID}/${avatar}.${ext}?size=256`);
           }
-          // Fetch avatar decoration
           if (user.avatar_decoration_data?.asset) {
             const asset = user.avatar_decoration_data.asset;
-            const decoExt = asset.startsWith("a_") ? "png" : "png";
-            setDecorationUrl(`https://cdn.discordapp.com/avatar-decoration-presets/${asset}.${decoExt}?size=256&passthrough=true`);
+            setDecorationUrl(`https://cdn.discordapp.com/avatar-decoration-presets/${asset}.png?size=256&passthrough=true`);
           }
           setDiscordStatus(data.data.discord_status || "offline");
         }
@@ -93,12 +121,33 @@ export default function ProfilePage() {
 
   const statusColor = STATUS_COLORS[discordStatus] || STATUS_COLORS.offline;
 
+  const copyDiscordId = () => {
+    navigator.clipboard.writeText("aliyie");
+    setCopiedId(true);
+    setTimeout(() => setCopiedId(false), 2000);
+  };
+
   const tabs = [
     { label: "Home", id: "Home" },
     { label: "Projects", id: "Projects" },
     { label: "Contact", id: "Contact" },
     { label: "About", id: "About" },
   ];
+
+  // Bento grid section
+  const BentoGrid = () => (
+    <div className="grid grid-cols-2 gap-3" style={{ gridAutoRows: "minmax(0, 1fr)" }}>
+      <div className="col-span-1 row-span-1 aspect-square">
+        <WeatherWidget />
+      </div>
+      <div className="col-span-1 row-span-2">
+        <MusicPlayer />
+      </div>
+      <div className="col-span-1 row-span-1">
+        <DiscordActivity />
+      </div>
+    </div>
+  );
 
   return (
     <div className="min-h-screen bg-background">
@@ -112,310 +161,316 @@ export default function ProfilePage() {
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
       </div>
 
-      {/* Profile Section */}
-      <div className="relative max-w-2xl mx-auto px-4 -mt-16">
-        {/* Avatar with decoration and status */}
-        <div className="flex justify-center">
-          <div className="relative">
-            {/* Avatar decoration (behind + around) */}
-            {decorationUrl && (
-              <img
-                src={decorationUrl}
-                alt="Profile decoration"
-                className="absolute pointer-events-none z-20 object-contain"
-                style={{
-                  width: '140%',
-                  height: '140%',
-                  top: '50%',
-                  left: '50%',
-                  transform: 'translate(-50%, -50%)',
-                }}
-              />
-            )}
-            <div className="w-28 h-28 rounded-full border-4 border-background overflow-hidden bg-card">
-              {avatarUrl ? (
-                <img src={avatarUrl} alt="Ayliee" className="w-full h-full object-cover" />
-              ) : (
-                <div className="w-full h-full bg-muted animate-pulse" />
-              )}
-            </div>
-            {/* Discord status indicator */}
-            <span
-              className="absolute bottom-1 right-1 w-5 h-5 rounded-full border-[3px] border-background z-30"
-              style={{ backgroundColor: statusColor }}
-              title={discordStatus}
-            />
+      {/* Desktop Layout */}
+      <div className="relative max-w-5xl mx-auto px-4 -mt-16">
+        <div className="flex flex-col lg:flex-row lg:gap-0">
+          
+          {/* Bento Grid - Left side on desktop */}
+          <div className="hidden lg:block lg:w-80 xl:w-96 lg:sticky lg:top-8 lg:self-start lg:mt-20 lg:pr-6 lg:border-r lg:border-border/30">
+            <BentoGrid />
           </div>
-        </div>
 
-        {/* Name & Bio */}
-        <div className="text-center mt-4">
-          <h1 className="text-2xl sm:text-3xl font-retro text-foreground">Ayliee</h1>
-          <p className="mt-2 text-muted-foreground text-sm sm:text-base max-w-md mx-auto">
-            Hii! I'm a graphic designer, web & minecraft developer with 4 yrs of exp.
-          </p>
-        </div>
-
-        {/* Stats */}
-        <div className="flex items-center justify-center gap-2 mt-3 text-sm text-muted-foreground">
-          <span>3k Subscribers</span>
-          <span>•</span>
-          <span>6 projects</span>
-          <span>•</span>
-          <span>4.5k members</span>
-        </div>
-
-        {/* CTA Buttons */}
-        <div className="mt-6 space-y-3 max-w-md mx-auto">
-          <a
-            href={DISCORD_LINK}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block"
-          >
-            <HoverBorderGradient
-              as="div"
-              containerClassName="w-full"
-              className="bg-primary text-primary-foreground"
-            >
-              Join Discord
-            </HoverBorderGradient>
-          </a>
-          <a
-            href={YOUTUBE_LINK}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center w-full py-3.5 rounded-xl bg-secondary text-secondary-foreground font-semibold text-base border border-border/60 hover:bg-muted transition-colors"
-          >
-            Subscribe To Youtube
-          </a>
-        </div>
-
-        {/* Social Icons with hover glow + zoom */}
-        <div className="flex items-center justify-center gap-5 mt-5">
-          <a
-            href={YOUTUBE_LINK}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-foreground transition-all duration-200 hover:scale-125 hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.4)]"
-          >
-            <Youtube className="w-7 h-7" />
-          </a>
-          <a
-            href={DISCORD_LINK}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-foreground transition-all duration-200 hover:scale-125 hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.4)]"
-          >
-            <DiscordIcon className="w-7 h-7" />
-          </a>
-        </div>
-
-        {/* Tabs */}
-        <div className="flex items-center justify-center gap-6 sm:gap-8 mt-8 border-b border-border">
-          {tabs.map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              className={`pb-3 text-sm font-medium transition-colors relative ${
-                activeTab === tab.id
-                  ? "text-foreground"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              {tab.label}
-              {activeTab === tab.id && (
-                <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-foreground rounded-full" />
-              )}
-            </button>
-          ))}
-        </div>
-
-        {/* Tab Content */}
-        <div className="py-8" key={activeTab}>
-          <div className="tab-content-enter">
-          {activeTab === "Home" && (
-            <div className="space-y-4">
-              <h2 className="text-xl font-bold text-foreground text-center">Welcome!</h2>
-              <p className="text-muted-foreground text-sm text-center">
-                Check out my projects, or get in touch via the Contact tab.
-              </p>
-
-              {/* Bento Grid */}
-              <div className="grid grid-cols-2 gap-3 mt-6" style={{ gridAutoRows: "minmax(0, 1fr)" }}>
-                <div className="col-span-1 row-span-1 aspect-square">
-                  <WeatherWidget />
+          {/* Main Profile Content */}
+          <div className="flex-1 lg:pl-8 max-w-2xl mx-auto lg:mx-0 w-full">
+            {/* Avatar with decoration and status */}
+            <div className="flex justify-center lg:justify-start">
+              <div className="relative">
+                {decorationUrl && (
+                  <img
+                    src={decorationUrl}
+                    alt="Profile decoration"
+                    className="absolute pointer-events-none z-20 object-contain"
+                    style={{
+                      width: '140%',
+                      height: '140%',
+                      top: '50%',
+                      left: '50%',
+                      transform: 'translate(-50%, -50%)',
+                    }}
+                  />
+                )}
+                <div className="w-28 h-28 rounded-full border-4 border-background overflow-hidden bg-card">
+                  {avatarUrl ? (
+                    <img src={avatarUrl} alt="Ayliee" className="w-full h-full object-cover" />
+                  ) : (
+                    <div className="w-full h-full bg-muted animate-pulse" />
+                  )}
                 </div>
-                <div className="col-span-1 row-span-2">
-                  <MusicPlayer />
-                </div>
-                <div className="col-span-1 row-span-1">
-                  <DiscordActivity />
-                </div>
+                <span
+                  className="absolute bottom-1 right-1 w-5 h-5 rounded-full border-[3px] border-background z-30"
+                  style={{ backgroundColor: statusColor }}
+                  title={discordStatus}
+                />
               </div>
             </div>
-          )}
 
-          {activeTab === "Projects" && (
-            <div>
-              <div className="flex items-center gap-3 mb-6">
-                <div className="flex rounded-lg border border-border overflow-hidden">
-                  <button
-                    onClick={() => setSortCategory("web")}
-                    className={`px-4 py-2 text-sm font-medium transition-colors ${
-                      sortCategory === "web"
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-card text-muted-foreground hover:text-foreground"
-                    }`}
-                  >
-                    Web
-                  </button>
-                  <button
-                    onClick={() => setSortCategory("designs")}
-                    className={`px-4 py-2 text-sm font-medium transition-colors ${
-                      sortCategory === "designs"
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-card text-muted-foreground hover:text-foreground"
-                    }`}
-                  >
-                    Designs
-                  </button>
-                </div>
-
-                <div className="flex-1 relative">
-                  {showSearch ? (
-                    <div className="flex items-center bg-card border border-border rounded-lg">
-                      <Search className="w-4 h-4 text-muted-foreground ml-3" />
-                      <input
-                        type="text"
-                        placeholder="Search projects..."
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        onBlur={() => { if (!searchQuery) setShowSearch(false); }}
-                        autoFocus
-                        className="w-full bg-transparent px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground outline-none"
-                      />
-                    </div>
-                  ) : (
-                    <button
-                      onClick={() => setShowSearch(true)}
-                      className="flex items-center gap-2 px-3 py-2 text-sm text-muted-foreground hover:text-foreground bg-card border border-border rounded-lg transition-colors"
-                    >
-                      <Search className="w-4 h-4" />
-                      Search
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              {sortCategory === "web" && (
-                <div className="space-y-3">
-                  {filteredWebProjects.length === 0 ? (
-                    <p className="text-center text-muted-foreground text-sm py-8">No projects found.</p>
-                  ) : (
-                    filteredWebProjects.map((project) => (
-                      <a
-                        key={project.url}
-                        href={project.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center justify-between p-4 rounded-xl bg-card border border-border hover:border-accent/30 transition-colors group"
-                      >
-                        <div>
-                          <h3 className="font-semibold text-foreground group-hover:text-accent transition-colors">
-                            {project.title}
-                          </h3>
-                          <p className="text-xs text-muted-foreground mt-1">{project.url}</p>
-                        </div>
-                        <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors" />
-                      </a>
-                    ))
-                  )}
-                </div>
-              )}
-
-              {sortCategory === "designs" && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {filteredDesignProjects.length === 0 ? (
-                    <p className="text-center text-muted-foreground text-sm py-8 col-span-full">No designs found.</p>
-                  ) : (
-                    filteredDesignProjects.map((project) => (
-                      <button
-                        key={project.title}
-                        onClick={() => setSelectedImage(project.image)}
-                        className="rounded-xl overflow-hidden border border-border hover:border-accent/30 transition-colors group"
-                      >
-                        <img
-                          src={project.image}
-                          alt={project.title}
-                          className="w-full aspect-video object-cover group-hover:scale-105 transition-transform duration-300"
-                        />
-                        <div className="p-3 bg-card text-left">
-                          <p className="text-sm font-medium text-foreground">{project.title}</p>
-                        </div>
-                      </button>
-                    ))
-                  )}
-                </div>
-              )}
+            {/* Name & Bio */}
+            <div className="text-center lg:text-left mt-4">
+              <h1 className="text-2xl sm:text-3xl font-retro text-foreground">Ayliee</h1>
+              <TypingBio />
             </div>
-          )}
 
-          {activeTab === "Contact" && (
-            <div className="text-center space-y-6">
-              <Mail className="w-10 h-10 text-muted-foreground mx-auto" />
-              <h2 className="text-xl font-bold text-foreground">Get in Touch</h2>
-              <div className="space-y-3 max-w-sm mx-auto">
-                <div className="flex items-center gap-3 p-4 rounded-xl bg-card border border-border">
-                  <DiscordIcon className="w-5 h-5 text-muted-foreground shrink-0" />
-                  <div className="text-left">
-                    <p className="text-xs text-muted-foreground">Discord</p>
-                    <p className="text-sm font-medium text-foreground">aliyie</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3 p-4 rounded-xl bg-card border border-border">
-                  <AtSign className="w-5 h-5 text-muted-foreground shrink-0" />
-                  <div className="text-left">
-                    <p className="text-xs text-muted-foreground">Email</p>
-                    <a href="mailto:arcticayl@gmail.com" className="text-sm font-medium text-foreground hover:text-accent transition-colors">
-                      arcticayl@gmail.com
-                    </a>
-                  </div>
-                </div>
-              </div>
+            {/* Stats */}
+            <div className="flex items-center justify-center lg:justify-start gap-2 mt-3 text-sm text-muted-foreground">
+              <span>3k Subscribers</span>
+              <span>•</span>
+              <span>6 projects</span>
+              <span>•</span>
+              <span>4.5k members</span>
+            </div>
+
+            {/* CTA Buttons */}
+            <div className="mt-6 space-y-3 max-w-md mx-auto lg:mx-0">
               <a
                 href={DISCORD_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-opacity"
+                className="block"
               >
-                <DiscordIcon className="w-5 h-5" />
-                Contact on Discord
+                <HoverBorderGradient
+                  as="div"
+                  containerClassName="w-full"
+                  className="bg-transparent text-foreground"
+                >
+                  Join Discord
+                </HoverBorderGradient>
+              </a>
+              <a
+                href={YOUTUBE_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center w-full py-3.5 rounded-xl bg-secondary text-secondary-foreground font-semibold text-base border border-border/60 hover:bg-muted transition-colors"
+              >
+                Subscribe To Youtube
               </a>
             </div>
-          )}
 
-          {activeTab === "About" && (
-            <div className="text-center space-y-4">
-              <h2 className="text-xl font-bold text-foreground">About Me</h2>
-              <p className="text-muted-foreground text-sm max-w-md mx-auto leading-relaxed">
-                I'm Ayliee — a 20-year-old graphic designer, web developer, and Minecraft developer with 4 years of experience. I create Discord bots, design banners and thumbnails, and build modern web applications.
-              </p>
-              <div className="max-w-md mx-auto">
-                <h3 className="text-sm font-semibold text-foreground mb-3">Skills & Tools</h3>
-                <div className="flex flex-wrap justify-center gap-2">
-                  {["TypeScript", "React", "Node.js", "JavaScript", "HTML", "CSS", "YML", "AI Development", "Alight Motion", "Pixel Lab", "Lightroom"].map((skill) => (
-                    <span
-                      key={skill}
-                      className="px-3 py-1.5 text-xs font-medium rounded-full bg-card border border-border text-muted-foreground"
-                    >
-                      {skill}
-                    </span>
-                  ))}
+            {/* Social Icons */}
+            <div className="flex items-center justify-center lg:justify-start gap-5 mt-5">
+              <a
+                href={YOUTUBE_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-foreground transition-all duration-200 hover:scale-125 hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.4)]"
+              >
+                <Youtube className="w-7 h-7" />
+              </a>
+              <a
+                href={DISCORD_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-foreground transition-all duration-200 hover:scale-125 hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.4)]"
+              >
+                <DiscordIcon className="w-7 h-7" />
+              </a>
+            </div>
+
+            {/* Tabs */}
+            <div className="flex items-center justify-center lg:justify-start gap-6 sm:gap-8 mt-8 border-b border-border">
+              {tabs.map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`pb-3 text-sm font-medium transition-colors relative ${
+                    activeTab === tab.id
+                      ? "text-foreground"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {tab.label}
+                  {activeTab === tab.id && (
+                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-foreground rounded-full" />
+                  )}
+                </button>
+              ))}
+            </div>
+
+            {/* Tab Content */}
+            <div className="py-8" key={activeTab}>
+              <div className="tab-content-enter">
+              {activeTab === "Home" && (
+                <div className="space-y-4">
+                  <h2 className="text-xl font-bold text-foreground text-center lg:text-left">Welcome!</h2>
+                  <p className="text-muted-foreground text-sm text-center lg:text-left">
+                    Check out my projects, or get in touch via the Contact tab.
+                  </p>
+
+                  {/* Bento Grid - Mobile only */}
+                  <div className="lg:hidden mt-6">
+                    <BentoGrid />
+                  </div>
                 </div>
+              )}
+
+              {activeTab === "Projects" && (
+                <div>
+                  <div className="flex items-center gap-3 mb-6">
+                    <div className="flex rounded-lg border border-border overflow-hidden">
+                      <button
+                        onClick={() => setSortCategory("web")}
+                        className={`px-4 py-2 text-sm font-medium transition-colors ${
+                          sortCategory === "web"
+                            ? "bg-primary text-primary-foreground"
+                            : "bg-card text-muted-foreground hover:text-foreground"
+                        }`}
+                      >
+                        Web
+                      </button>
+                      <button
+                        onClick={() => setSortCategory("designs")}
+                        className={`px-4 py-2 text-sm font-medium transition-colors ${
+                          sortCategory === "designs"
+                            ? "bg-primary text-primary-foreground"
+                            : "bg-card text-muted-foreground hover:text-foreground"
+                        }`}
+                      >
+                        Designs
+                      </button>
+                    </div>
+
+                    <div className="flex-1 relative">
+                      {showSearch ? (
+                        <div className="flex items-center liquid-glass rounded-lg">
+                          <Search className="w-4 h-4 text-muted-foreground ml-3" />
+                          <input
+                            type="text"
+                            placeholder="Search projects..."
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                            onBlur={() => { if (!searchQuery) setShowSearch(false); }}
+                            autoFocus
+                            className="w-full bg-transparent px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground outline-none"
+                          />
+                        </div>
+                      ) : (
+                        <button
+                          onClick={() => setShowSearch(true)}
+                          className="flex items-center gap-2 px-3 py-2 text-sm text-muted-foreground hover:text-foreground liquid-glass rounded-lg transition-colors"
+                        >
+                          <Search className="w-4 h-4" />
+                          Search
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  {sortCategory === "web" && (
+                    <div className="space-y-3">
+                      {filteredWebProjects.length === 0 ? (
+                        <p className="text-center text-muted-foreground text-sm py-8">No projects found.</p>
+                      ) : (
+                        filteredWebProjects.map((project) => (
+                          <a
+                            key={project.url}
+                            href={project.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center justify-between p-4 rounded-xl liquid-glass group"
+                          >
+                            <div>
+                              <h3 className="font-semibold text-foreground group-hover:text-accent transition-colors">
+                                {project.title}
+                              </h3>
+                              <p className="text-xs text-muted-foreground mt-1">{project.url}</p>
+                            </div>
+                            <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors" />
+                          </a>
+                        ))
+                      )}
+                    </div>
+                  )}
+
+                  {sortCategory === "designs" && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {filteredDesignProjects.length === 0 ? (
+                        <p className="text-center text-muted-foreground text-sm py-8 col-span-full">No designs found.</p>
+                      ) : (
+                        filteredDesignProjects.map((project) => (
+                          <button
+                            key={project.title}
+                            onClick={() => setSelectedImage(project.image)}
+                            className="rounded-xl overflow-hidden liquid-glass group"
+                          >
+                            <img
+                              src={project.image}
+                              alt={project.title}
+                              className="w-full aspect-video object-cover group-hover:scale-105 transition-transform duration-300"
+                            />
+                            <div className="p-3 text-left">
+                              <p className="text-sm font-medium text-foreground">{project.title}</p>
+                            </div>
+                          </button>
+                        ))
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {activeTab === "Contact" && (
+                <div className="text-center space-y-6">
+                  <Mail className="w-10 h-10 text-muted-foreground mx-auto" />
+                  <h2 className="text-xl font-bold text-foreground">Get in Touch</h2>
+                  <div className="space-y-3 max-w-sm mx-auto">
+                    <div className="flex items-center gap-3 p-4 rounded-xl liquid-glass">
+                      <DiscordIcon className="w-5 h-5 text-muted-foreground shrink-0" />
+                      <div className="text-left flex-1">
+                        <p className="text-xs text-muted-foreground">Discord</p>
+                        <p className="text-sm font-medium text-foreground">aliyie</p>
+                      </div>
+                      <button
+                        onClick={copyDiscordId}
+                        className="p-2 rounded-lg hover:bg-muted/30 transition-colors text-muted-foreground hover:text-foreground"
+                        title="Copy Discord ID"
+                      >
+                        {copiedId ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4" />}
+                      </button>
+                    </div>
+                    <div className="flex items-center gap-3 p-4 rounded-xl liquid-glass">
+                      <AtSign className="w-5 h-5 text-muted-foreground shrink-0" />
+                      <div className="text-left">
+                        <p className="text-xs text-muted-foreground">Email</p>
+                        <a href="mailto:arcticayl@gmail.com" className="text-sm font-medium text-foreground hover:text-accent transition-colors">
+                          arcticayl@gmail.com
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                  <a
+                    href={DISCORD_LINK}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-opacity"
+                  >
+                    <DiscordIcon className="w-5 h-5" />
+                    Contact on Discord
+                  </a>
+                </div>
+              )}
+
+              {activeTab === "About" && (
+                <div className="text-center space-y-4">
+                  <h2 className="text-xl font-bold text-foreground">About Me</h2>
+                  <p className="text-muted-foreground text-sm max-w-md mx-auto leading-relaxed">
+                    I'm Ayliee — a 20-year-old graphic designer, web developer, and Minecraft developer with 4 years of experience. I create Discord bots, design banners and thumbnails, and build modern web applications.
+                  </p>
+                  <div className="max-w-md mx-auto">
+                    <h3 className="text-sm font-semibold text-foreground mb-3">Skills & Tools</h3>
+                    <div className="flex flex-wrap justify-center gap-2">
+                      {["TypeScript", "React", "Node.js", "JavaScript", "HTML", "CSS", "YML", "AI Development", "Alight Motion", "Pixel Lab", "Lightroom"].map((skill) => (
+                        <span
+                          key={skill}
+                          className="px-3 py-1.5 text-xs font-medium rounded-full liquid-glass text-muted-foreground"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
               </div>
             </div>
-          )}
           </div>
         </div>
       </div>

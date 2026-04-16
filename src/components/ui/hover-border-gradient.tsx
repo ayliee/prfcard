@@ -64,7 +64,7 @@ export function HoverBorderGradient({
     >
       <div
         className={cn(
-          'z-10 w-full rounded-[inherit] bg-background px-4 py-3.5 text-center font-semibold text-base text-primary-foreground',
+          'z-10 w-full rounded-[inherit] px-4 py-3.5 text-center font-semibold text-base',
           className
         )}
       >

@@ -49,7 +49,7 @@ export default function WeatherWidget() {
   const IconComponent = weather ? weatherIcons[weather.condition] || Cloud : Cloud;
 
   return (
-    <div className="h-full bg-card rounded-2xl p-4 border border-border flex flex-col justify-between overflow-hidden relative">
+    <div className="h-full liquid-glass rounded-2xl p-4 flex flex-col justify-between overflow-hidden relative">
       <div className="absolute top-0 right-0 w-24 h-24 bg-accent/5 rounded-full -translate-y-8 translate-x-8" />
       {weather ? (
         <>
