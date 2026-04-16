@@ -122,7 +122,14 @@ export default function ProfilePage() {
               <img
                 src={decorationUrl}
                 alt="Profile decoration"
-                className="absolute inset-0 w-[140%] h-[140%] -top-[20%] -left-[20%] object-contain pointer-events-none z-20"
+                className="absolute pointer-events-none z-20 object-contain"
+                style={{
+                  width: '140%',
+                  height: '140%',
+                  top: '50%',
+                  left: '50%',
+                  transform: 'translate(-50%, -50%)',
+                }}
               />
             )}
             <div className="w-28 h-28 rounded-full border-4 border-background overflow-hidden bg-card">
