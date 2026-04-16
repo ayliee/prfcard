@@ -60,7 +60,7 @@ export default function MusicPlayer() {
   };
 
   return (
-    <div className="h-full bg-card rounded-2xl p-4 border border-border flex flex-col justify-between overflow-hidden">
+    <div className="h-full liquid-glass rounded-2xl p-4 flex flex-col justify-between overflow-hidden">
       <div className="w-full aspect-square rounded-xl overflow-hidden mb-3">
         <img src={coverImg} alt={SONG.title} className="w-full h-full object-cover" />
       </div>

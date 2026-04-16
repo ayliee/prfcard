@@ -3,6 +3,17 @@ import { useState, useEffect, useRef } from "react";
 const DISCORD_USER_ID = "544047377540186114";
 const LANYARD_WS = "wss://api.lanyard.rest/socket";
 
+interface SpotifyData {
+  song: string;
+  artist: string;
+  album: string;
+  album_art_url: string;
+  timestamps?: {
+    start: number;
+    end: number;
+  };
+}
+
 interface Activity {
   name: string;
   details?: string;
@@ -15,6 +26,10 @@ interface Activity {
     small_text?: string;
   };
   type: number;
+  timestamps?: {
+    start?: number;
+    end?: number;
+  };
 }
 
 function getActivityImageUrl(activity: Activity): string | null {
@@ -22,6 +37,9 @@ function getActivityImageUrl(activity: Activity): string | null {
   const img = activity.assets.large_image;
   if (img.startsWith("mp:external/")) {
     return `https://media.discordapp.net/${img.replace("mp:", "")}`;
+  }
+  if (img.startsWith("spotify:")) {
+    return `https://i.scdn.co/image/${img.replace("spotify:", "")}`;
   }
   if (activity.application_id) {
     return `https://cdn.discordapp.com/app-assets/${activity.application_id}/${img}.png?size=128`;
@@ -37,9 +55,18 @@ function DiscordIcon({ className }: { className?: string }) {
   );
 }
 
+function formatElapsed(startMs: number) {
+  const elapsed = Math.floor((Date.now() - startMs) / 1000);
+  const m = Math.floor(elapsed / 60);
+  const s = elapsed % 60;
+  return `${m.toString().padStart(2, "0")}:${s.toString().padStart(2, "0")} elapsed`;
+}
+
 export default function DiscordActivity() {
+  const [spotify, setSpotify] = useState<SpotifyData | null>(null);
   const [activity, setActivity] = useState<Activity | null>(null);
   const [activityImage, setActivityImage] = useState<string | null>(null);
+  const [, setTick] = useState(0);
   const wsRef = useRef<WebSocket | null>(null);
   const heartbeatRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -60,8 +87,15 @@ export default function DiscordActivity() {
           }, data.d.heartbeat_interval);
         }
         if (data.op === 0 && (data.t === "INIT_STATE" || data.t === "PRESENCE_UPDATE")) {
+          // Check for Spotify
+          if (data.d.spotify) {
+            setSpotify(data.d.spotify);
+          } else {
+            setSpotify(null);
+          }
+
+          // Check for other activities (games, VS Code, etc.)
           const activities: Activity[] = data.d.activities || [];
-          // Filter out custom status (type 4) and Spotify (type 2)
           const mainActivity = activities.find((a) => a.type !== 4 && a.type !== 2) || null;
           setActivity(mainActivity);
           setActivityImage(mainActivity ? getActivityImageUrl(mainActivity) : null);
@@ -81,15 +115,37 @@ export default function DiscordActivity() {
     };
   }, []);
 
+  // Tick every second for elapsed time
+  useEffect(() => {
+    const interval = setInterval(() => setTick((t) => t + 1), 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const hasActivity = spotify || activity;
+
   return (
-    <div className="h-full bg-card rounded-2xl p-4 border border-border flex flex-col overflow-hidden relative">
+    <div className="h-full liquid-glass rounded-2xl p-4 flex flex-col overflow-hidden relative">
       <div className="flex items-center gap-1.5 mb-2">
         <DiscordIcon className="w-4 h-4 text-muted-foreground" />
+        <span className="text-[10px] text-muted-foreground font-medium uppercase tracking-wider">
+          {spotify ? "Listening to Spotify" : activity ? "Activity" : "Discord"}
+        </span>
       </div>
 
-      {activity ? (
+      {spotify ? (
         <div className="flex items-center gap-3 flex-1">
-          <div className="w-12 h-12 rounded-lg bg-muted flex items-center justify-center shrink-0 overflow-hidden border border-border">
+          <div className="w-12 h-12 rounded-lg shrink-0 overflow-hidden border border-border/30">
+            <img src={spotify.album_art_url} alt={spotify.album} className="w-full h-full object-cover" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <h4 className="text-sm font-medium text-foreground truncate">{spotify.song}</h4>
+            <p className="text-xs text-muted-foreground truncate mt-0.5">by {spotify.artist}</p>
+            <p className="text-xs text-muted-foreground/70 truncate mt-0.5">{spotify.album}</p>
+          </div>
+        </div>
+      ) : activity ? (
+        <div className="flex items-center gap-3 flex-1">
+          <div className="w-12 h-12 rounded-lg bg-muted/30 flex items-center justify-center shrink-0 overflow-hidden border border-border/30">
             {activityImage ? (
               <img src={activityImage} alt={activity.name} className="w-full h-full object-cover" />
             ) : (
@@ -105,6 +161,11 @@ export default function DiscordActivity() {
             )}
             {activity.state && (
               <p className="text-xs text-muted-foreground/70 truncate mt-0.5">{activity.state}</p>
+            )}
+            {activity.timestamps?.start && (
+              <p className="text-[10px] text-muted-foreground/50 mt-0.5">
+                {formatElapsed(activity.timestamps.start)}
+              </p>
             )}
           </div>
         </div>
