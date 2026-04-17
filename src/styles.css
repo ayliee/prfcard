@@ -200,8 +200,16 @@
     from { transform: translateX(-12px); opacity: 0; width: 0; }
     to { transform: translateX(0); opacity: 1; width: 100%; }
   }
+  @keyframes slide-left {
+    from { transform: translateX(0); opacity: 1; width: 100%; }
+    to { transform: translateX(-12px); opacity: 0; width: 0; }
+  }
   .slide-right {
     animation: slide-right 0.35s ease-out forwards;
+    transform-origin: left center;
+  }
+  .slide-left {
+    animation: slide-left 0.3s ease-in forwards;
     transform-origin: left center;
   }
 
