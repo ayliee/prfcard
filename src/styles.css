@@ -160,6 +160,61 @@
     transition: all 0.3s ease;
   }
 
+  /* Scan glow effect */
+  .scan-glow {
+    position: relative;
+    overflow: hidden;
+  }
+  .scan-glow::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.15) 50%,
+      transparent 100%
+    );
+    animation: scan-sweep 2.8s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 5;
+  }
+  @keyframes scan-sweep {
+    0% { left: -100%; }
+    60%, 100% { left: 200%; }
+  }
+
+  /* Subtle white glow on hover */
+  .hover-glow {
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .hover-glow:hover {
+    box-shadow: 0 0 18px rgba(255, 255, 255, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  }
+
+  /* Search bar slide */
+  @keyframes slide-right {
+    from { transform: translateX(-12px); opacity: 0; width: 0; }
+    to { transform: translateX(0); opacity: 1; width: 100%; }
+  }
+  .slide-right {
+    animation: slide-right 0.35s ease-out forwards;
+    transform-origin: left center;
+  }
+
+  /* Lyrics fade slide */
+  @keyframes lyric-in {
+    0% { opacity: 0; transform: translateY(8px); }
+    15%, 85% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-8px); }
+  }
+  .lyric-line {
+    animation: lyric-in 4s ease-in-out infinite;
+  }
+
   .liquid-glass:hover {
     background: linear-gradient(
       135deg,

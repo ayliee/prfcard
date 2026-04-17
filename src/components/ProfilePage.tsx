@@ -15,12 +15,12 @@ const DISCORD_USER_ID = "544047377540186114";
 const DISCORD_LINK = "https://discord.gg/aerox";
 const YOUTUBE_LINK = "https://youtube.com/@aeroxdevs";
 
-const BIO_TEXT = "Hii! I'm a graphic designer, web & minecraft developer with 4 yrs of exp.";
+const BIO_TEXT = "Graphic Designer, Web & Minecraft Developer.";
 
 const webProjects = [
-  { title: "Ina Site", url: "https://inasite.in", description: "Web project" },
-  { title: "Evadex Ayliee", url: "https://evadexayliee.vercel.app/", description: "Portfolio site" },
-  { title: "Strelix V2", url: "https://strelixv2.vercel.app", description: "Web application" },
+  { title: "#1", url: "https://inamusic.in/", description: "Web project" },
+  { title: "#2", url: "https://evadexayliee.vercel.app/", description: "Portfolio site" },
+  { title: "#3", url: "https://strelixv2.vercel.app", description: "Web application" },
 ];
 
 const designProjects = [
@@ -151,29 +151,25 @@ export default function ProfilePage() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Banner */}
-      <div className="relative h-48 sm:h-56 overflow-hidden bg-card">
-        <img
-          src={bannerImg}
-          alt="Banner"
-          className="absolute inset-0 w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
-      </div>
-
-      {/* Desktop Layout */}
-      <div className="relative max-w-5xl mx-auto px-4 -mt-16">
+      {/* Layout */}
+      <div className="relative max-w-6xl mx-auto px-4 pt-6">
         <div className="flex flex-col lg:flex-row lg:gap-0">
-          
-          {/* Bento Grid - Left side on desktop */}
-          <div className="hidden lg:block lg:w-80 xl:w-96 lg:sticky lg:top-8 lg:self-start lg:mt-20 lg:pr-6 lg:border-r lg:border-border/30">
-            <BentoGrid />
-          </div>
 
-          {/* Main Profile Content */}
-          <div className="flex-1 lg:pl-8 max-w-2xl mx-auto lg:mx-0 w-full">
+          {/* Main Profile Content - Left on desktop */}
+          <div className="flex-1 lg:pr-8 lg:border-r lg:border-border/30 max-w-2xl mx-auto lg:mx-0 w-full order-1">
+            {/* Banner - 16:9 ratio above profile picture */}
+            <div className="mx-auto max-w-md">
+              <div className="relative w-full overflow-hidden rounded-xl border border-white/15" style={{ aspectRatio: '16 / 9' }}>
+                <img
+                  src={bannerImg}
+                  alt="Banner"
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+              </div>
+            </div>
+
             {/* Avatar with decoration and status */}
-            <div className="flex justify-center lg:justify-start">
+            <div className="flex justify-center lg:justify-start -mt-12 lg:ml-4">
               <div className="relative">
                 {decorationUrl && (
                   <img
@@ -229,7 +225,7 @@ export default function ProfilePage() {
               >
                 <HoverBorderGradient
                   as="div"
-                  containerClassName="w-full"
+                  containerClassName="w-full scan-glow"
                   className="bg-transparent text-foreground"
                 >
                   Join Discord
@@ -239,7 +235,7 @@ export default function ProfilePage() {
                 href={YOUTUBE_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center w-full py-3.5 rounded-xl bg-secondary text-secondary-foreground font-semibold text-base border border-border/60 hover:bg-muted transition-colors"
+                className="hover-glow flex items-center justify-center w-full py-3.5 rounded-xl bg-secondary text-secondary-foreground font-semibold text-base border border-white/15 transition-colors"
               >
                 Subscribe To Youtube
               </a>
@@ -330,8 +326,8 @@ export default function ProfilePage() {
 
                     <div className="flex-1 relative">
                       {showSearch ? (
-                        <div className="flex items-center liquid-glass rounded-lg">
-                          <Search className="w-4 h-4 text-muted-foreground ml-3" />
+                        <div className="flex items-center liquid-glass rounded-lg slide-right overflow-hidden">
+                          <Search className="w-4 h-4 text-muted-foreground ml-3 shrink-0" />
                           <input
                             type="text"
                             placeholder="Search projects..."
@@ -471,6 +467,11 @@ export default function ProfilePage() {
               )}
               </div>
             </div>
+          </div>
+
+          {/* Bento Grid - Right side on desktop */}
+          <div className="hidden lg:block lg:w-80 xl:w-96 lg:sticky lg:top-8 lg:self-start lg:pl-8 order-2">
+            <BentoGrid />
           </div>
         </div>
       </div>
