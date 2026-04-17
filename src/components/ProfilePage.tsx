@@ -468,6 +468,11 @@ export default function ProfilePage() {
               </div>
             </div>
           </div>
+
+          {/* Bento Grid - Right side on desktop */}
+          <div className="hidden lg:block lg:w-80 xl:w-96 lg:sticky lg:top-8 lg:self-start lg:pl-8 order-2">
+            <BentoGrid />
+          </div>
         </div>
       </div>
 
