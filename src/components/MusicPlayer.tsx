@@ -8,6 +8,15 @@ const SONG = {
   audioUrl: "/moonlight.mp3",
 };
 
+const LYRICS = [
+  "Spotlight, uh, moonlight, uh",
+  "Nigga, why you trippin'? Get your mood right",
+  "From the bottom, watch how I ascend",
+  "Catch a vibe, ride the wave with me",
+  "Moonlight on my skin, I shine",
+  "Lonely nights, I do this all the time",
+];
+
 export default function MusicPlayer() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
