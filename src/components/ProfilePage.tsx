@@ -326,8 +326,8 @@ export default function ProfilePage() {
 
                     <div className="flex-1 relative">
                       {showSearch ? (
-                        <div className="flex items-center liquid-glass rounded-lg">
-                          <Search className="w-4 h-4 text-muted-foreground ml-3" />
+                        <div className="flex items-center liquid-glass rounded-lg slide-right overflow-hidden">
+                          <Search className="w-4 h-4 text-muted-foreground ml-3 shrink-0" />
                           <input
                             type="text"
                             placeholder="Search projects..."
