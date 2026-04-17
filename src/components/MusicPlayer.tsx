@@ -22,8 +22,15 @@ export default function MusicPlayer() {
   const [progress, setProgress] = useState(0);
   const [duration, setDuration] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
+  const [lyricIndex, setLyricIndex] = useState(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setLyricIndex((i) => (i + 1) % LYRICS.length);
+    }, 4000);
+    return () => clearInterval(interval);
+  }, []);
   useEffect(() => {
     const audio = new Audio(SONG.audioUrl);
     audioRef.current = audio;
@@ -76,6 +83,11 @@ export default function MusicPlayer() {
       <div className="mb-2">
         <h4 className="text-sm font-semibold text-foreground truncate">{SONG.title}</h4>
         <p className="text-xs text-muted-foreground truncate">{SONG.artist}</p>
+        <div className="h-4 mt-1 overflow-hidden">
+          <p key={lyricIndex} className="lyric-line text-[10px] text-muted-foreground/80 truncate italic">
+            {LYRICS[lyricIndex]}
+          </p>
+        </div>
       </div>
       <div className="mb-1">
         <div className="w-full h-1 bg-muted rounded-full overflow-hidden cursor-pointer" onClick={handleSeek}>
