@@ -356,14 +356,14 @@ export default function ProfilePage() {
 
                     <div className="flex-1 relative">
                       {showSearch ? (
-                        <div className="flex items-center liquid-glass rounded-lg slide-right overflow-hidden">
+                        <div className={`flex items-center liquid-glass rounded-lg overflow-hidden ${searchClosing ? "slide-left" : "slide-right"}`}>
                           <Search className="w-4 h-4 text-muted-foreground ml-3 shrink-0" />
                           <input
                             type="text"
                             placeholder="Search projects..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            onBlur={() => { if (!searchQuery) setShowSearch(false); }}
+                            onBlur={closeSearch}
                             autoFocus
                             className="w-full bg-transparent px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground outline-none"
                           />
@@ -440,10 +440,12 @@ export default function ProfilePage() {
                   <div>
                     <h3 className="text-sm font-semibold text-foreground mb-3">Anime</h3>
                     <div className="flex gap-3 overflow-x-auto pb-2 -mx-1 px-1 snap-x snap-mandatory">
-                      {["Naruto", "Demon Slayer", "Noragami", "Your Lie in April", "Your Name", "Apothecary Diaries"].map((a) => (
-                        <div key={a} className="snap-start shrink-0 w-32 sm:w-36 liquid-glass rounded-xl p-3 flex flex-col items-center text-center">
-                          <div className="w-14 h-14 rounded-full bg-muted/40 flex items-center justify-center text-lg mb-2">🌸</div>
-                          <p className="text-xs font-medium text-foreground leading-tight">{a}</p>
+                      {animeList.map((a) => (
+                        <div key={a.name} className="snap-start shrink-0 w-32 sm:w-36 liquid-glass rounded-xl p-2 flex flex-col items-center text-center">
+                          <div className="w-full aspect-square rounded-lg overflow-hidden mb-2 border border-white/10">
+                            <img src={a.img} alt={a.name} loading="lazy" className="w-full h-full object-cover" />
+                          </div>
+                          <p className="text-xs font-medium text-foreground leading-tight">{a.name}</p>
                         </div>
                       ))}
                     </div>
@@ -452,10 +454,12 @@ export default function ProfilePage() {
                   <div>
                     <h3 className="text-sm font-semibold text-foreground mb-3">Games</h3>
                     <div className="flex gap-3 overflow-x-auto pb-2 -mx-1 px-1 snap-x snap-mandatory">
-                      {["GTA 5", "Minecraft", "Roblox", "Resident Evil 3 Bio Hazard"].map((g) => (
-                        <div key={g} className="snap-start shrink-0 w-32 sm:w-36 liquid-glass rounded-xl p-3 flex flex-col items-center text-center">
-                          <div className="w-14 h-14 rounded-full bg-muted/40 flex items-center justify-center text-lg mb-2">🎮</div>
-                          <p className="text-xs font-medium text-foreground leading-tight">{g}</p>
+                      {gameList.map((g) => (
+                        <div key={g.name} className="snap-start shrink-0 w-32 sm:w-36 liquid-glass rounded-xl p-2 flex flex-col items-center text-center">
+                          <div className="w-full aspect-square rounded-lg overflow-hidden mb-2 border border-white/10">
+                            <img src={g.img} alt={g.name} loading="lazy" className="w-full h-full object-cover" />
+                          </div>
+                          <p className="text-xs font-medium text-foreground leading-tight">{g.name}</p>
                         </div>
                       ))}
                     </div>
