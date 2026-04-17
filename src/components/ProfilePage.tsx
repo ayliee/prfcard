@@ -225,7 +225,7 @@ export default function ProfilePage() {
               >
                 <HoverBorderGradient
                   as="div"
-                  containerClassName="w-full"
+                  containerClassName="w-full scan-glow"
                   className="bg-transparent text-foreground"
                 >
                   Join Discord
@@ -235,7 +235,7 @@ export default function ProfilePage() {
                 href={YOUTUBE_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center w-full py-3.5 rounded-xl bg-secondary text-secondary-foreground font-semibold text-base border border-border/60 hover:bg-muted transition-colors"
+                className="hover-glow flex items-center justify-center w-full py-3.5 rounded-xl bg-secondary text-secondary-foreground font-semibold text-base border border-white/15 transition-colors"
               >
                 Subscribe To Youtube
               </a>
