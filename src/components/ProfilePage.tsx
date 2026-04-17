@@ -272,7 +272,7 @@ export default function ProfilePage() {
             </div>
 
             {/* Social Icons */}
-            <div className="flex items-center justify-center lg:justify-start gap-5 mt-5">
+            <div className="flex items-center justify-center gap-5 mt-5">
               <a
                 href={YOUTUBE_LINK}
                 target="_blank"
