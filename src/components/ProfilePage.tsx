@@ -95,7 +95,7 @@ function TypingBio() {
   }, []);
 
   return (
-    <p className="mt-2 text-muted-foreground text-sm sm:text-base max-w-md mx-auto">
+    <p className="mt-1 text-muted-foreground text-sm sm:text-base max-w-md mx-auto lg:mx-0 min-h-[1.25rem]">
       {displayText}
       {showCursor && <span className="inline-block w-0.5 h-4 bg-muted-foreground ml-0.5 animate-pulse align-middle" />}
     </p>
@@ -110,8 +110,18 @@ export default function ProfilePage() {
   const [sortCategory, setSortCategory] = useState<"web" | "designs">("web");
   const [searchQuery, setSearchQuery] = useState("");
   const [showSearch, setShowSearch] = useState(false);
+  const [searchClosing, setSearchClosing] = useState(false);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState(false);
+
+  const closeSearch = () => {
+    if (searchQuery) return;
+    setSearchClosing(true);
+    setTimeout(() => {
+      setShowSearch(false);
+      setSearchClosing(false);
+    }, 280);
+  };
 
   useEffect(() => {
     fetch(`https://api.lanyard.rest/v1/users/${DISCORD_USER_ID}`)
