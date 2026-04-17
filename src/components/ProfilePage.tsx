@@ -10,6 +10,10 @@ import design2 from "@/assets/projects/design-2.png";
 import design3 from "@/assets/projects/design-3.png";
 import design4 from "@/assets/projects/design-4.png";
 import design5 from "@/assets/projects/design-5.jpg";
+import aegisAvatar from "@/assets/people/aegis.png";
+import leoAvatar from "@/assets/people/leo.png";
+import priyanshuAvatar from "@/assets/people/priyanshu.png";
+import hiroAvatar from "@/assets/people/hiro.png";
 
 const DISCORD_USER_ID = "544047377540186114";
 const DISCORD_LINK = "https://discord.gg/aerox";
@@ -130,6 +134,7 @@ export default function ProfilePage() {
   const tabs = [
     { label: "Home", id: "Home" },
     { label: "Projects", id: "Projects" },
+    { label: "Favorites", id: "Favorites" },
     { label: "Contact", id: "Contact" },
     { label: "About", id: "About" },
   ];
@@ -223,14 +228,12 @@ export default function ProfilePage() {
               >
                 Join Discord
               </a>
-              <a
-                href={YOUTUBE_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                onClick={() => setActiveTab("Favorites")}
                 className="liquid-glass flex items-center justify-center w-full py-3.5 rounded-xl text-foreground font-semibold text-base"
               >
-                Subscribe To Youtube
-              </a>
+                Favorites
+              </button>
             </div>
 
             {/* Social Icons */}
@@ -392,6 +395,55 @@ export default function ProfilePage() {
                       )}
                     </div>
                   )}
+                </div>
+              )}
+
+              {activeTab === "Favorites" && (
+                <div className="space-y-6">
+                  <h2 className="text-xl font-bold text-foreground text-center lg:text-left">Favorites</h2>
+
+                  <div>
+                    <h3 className="text-sm font-semibold text-foreground mb-3">Anime</h3>
+                    <div className="flex gap-3 overflow-x-auto pb-2 -mx-1 px-1 snap-x snap-mandatory">
+                      {["Naruto", "Demon Slayer", "Noragami", "Your Lie in April", "Your Name", "Apothecary Diaries"].map((a) => (
+                        <div key={a} className="snap-start shrink-0 w-32 sm:w-36 liquid-glass rounded-xl p-3 flex flex-col items-center text-center">
+                          <div className="w-14 h-14 rounded-full bg-muted/40 flex items-center justify-center text-lg mb-2">🌸</div>
+                          <p className="text-xs font-medium text-foreground leading-tight">{a}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <h3 className="text-sm font-semibold text-foreground mb-3">Games</h3>
+                    <div className="flex gap-3 overflow-x-auto pb-2 -mx-1 px-1 snap-x snap-mandatory">
+                      {["GTA 5", "Minecraft", "Roblox", "Resident Evil 3 Bio Hazard"].map((g) => (
+                        <div key={g} className="snap-start shrink-0 w-32 sm:w-36 liquid-glass rounded-xl p-3 flex flex-col items-center text-center">
+                          <div className="w-14 h-14 rounded-full bg-muted/40 flex items-center justify-center text-lg mb-2">🎮</div>
+                          <p className="text-xs font-medium text-foreground leading-tight">{g}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <h3 className="text-sm font-semibold text-foreground mb-3">People</h3>
+                    <div className="flex gap-3 overflow-x-auto pb-2 -mx-1 px-1 snap-x snap-mandatory">
+                      {[
+                        { name: "Aegis", img: aegisAvatar },
+                        { name: "Leo", img: leoAvatar },
+                        { name: "Priyanshu", img: priyanshuAvatar },
+                        { name: "Hiro", img: hiroAvatar },
+                      ].map((p) => (
+                        <div key={p.name} className="snap-start shrink-0 w-32 sm:w-36 liquid-glass rounded-xl p-3 flex flex-col items-center text-center">
+                          <div className="w-16 h-16 rounded-full overflow-hidden mb-2 border border-white/15">
+                            <img src={p.img} alt={p.name} className="w-full h-full object-cover" />
+                          </div>
+                          <p className="text-xs font-medium text-foreground leading-tight">{p.name}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               )}
 
