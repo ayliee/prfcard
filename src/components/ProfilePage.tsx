@@ -13,7 +13,32 @@ import design5 from "@/assets/projects/design-5.jpg";
 import aegisAvatar from "@/assets/people/aegis.png";
 import leoAvatar from "@/assets/people/leo.png";
 import priyanshuAvatar from "@/assets/people/priyanshu.png";
-import hiroAvatar from "@/assets/people/hiro.png";
+import hiroAvatar from "@/assets/people/hiro.jpg";
+import animeNaruto from "@/assets/anime/naruto.jpg";
+import animeDemon from "@/assets/anime/demon-slayer.jpg";
+import animeNoragami from "@/assets/anime/noragami.jpg";
+import animeYourLie from "@/assets/anime/your-lie.jpg";
+import animeYourName from "@/assets/anime/your-name.jpg";
+import animeApothecary from "@/assets/anime/apothecary.jpg";
+import gameGta from "@/assets/games/gta5.jpg";
+import gameMc from "@/assets/games/minecraft.jpg";
+import gameRoblox from "@/assets/games/roblox.jpg";
+import gameRe3 from "@/assets/games/re3.jpg";
+
+const animeList = [
+  { name: "Naruto", img: animeNaruto },
+  { name: "Demon Slayer", img: animeDemon },
+  { name: "Noragami", img: animeNoragami },
+  { name: "Your Lie in April", img: animeYourLie },
+  { name: "Your Name", img: animeYourName },
+  { name: "Apothecary Diaries", img: animeApothecary },
+];
+const gameList = [
+  { name: "GTA 5", img: gameGta },
+  { name: "Minecraft", img: gameMc },
+  { name: "Roblox", img: gameRoblox },
+  { name: "Resident Evil 3", img: gameRe3 },
+];
 
 const DISCORD_USER_ID = "544047377540186114";
 const DISCORD_LINK = "https://discord.gg/aerox";
@@ -70,7 +95,7 @@ function TypingBio() {
   }, []);
 
   return (
-    <p className="mt-2 text-muted-foreground text-sm sm:text-base max-w-md mx-auto">
+    <p className="mt-1 text-muted-foreground text-sm sm:text-base max-w-md mx-auto lg:mx-0 min-h-[1.25rem]">
       {displayText}
       {showCursor && <span className="inline-block w-0.5 h-4 bg-muted-foreground ml-0.5 animate-pulse align-middle" />}
     </p>
@@ -85,8 +110,18 @@ export default function ProfilePage() {
   const [sortCategory, setSortCategory] = useState<"web" | "designs">("web");
   const [searchQuery, setSearchQuery] = useState("");
   const [showSearch, setShowSearch] = useState(false);
+  const [searchClosing, setSearchClosing] = useState(false);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState(false);
+
+  const closeSearch = () => {
+    if (searchQuery) return;
+    setSearchClosing(true);
+    setTimeout(() => {
+      setShowSearch(false);
+      setSearchClosing(false);
+    }, 280);
+  };
 
   useEffect(() => {
     fetch(`https://api.lanyard.rest/v1/users/${DISCORD_USER_ID}`)
@@ -237,7 +272,7 @@ export default function ProfilePage() {
             </div>
 
             {/* Social Icons */}
-            <div className="flex items-center justify-center lg:justify-start gap-5 mt-5">
+            <div className="flex items-center justify-center gap-5 mt-5">
               <a
                 href={YOUTUBE_LINK}
                 target="_blank"
@@ -321,14 +356,14 @@ export default function ProfilePage() {
 
                     <div className="flex-1 relative">
                       {showSearch ? (
-                        <div className="flex items-center liquid-glass rounded-lg slide-right overflow-hidden">
+                        <div className={`flex items-center liquid-glass rounded-lg overflow-hidden ${searchClosing ? "slide-left" : "slide-right"}`}>
                           <Search className="w-4 h-4 text-muted-foreground ml-3 shrink-0" />
                           <input
                             type="text"
                             placeholder="Search projects..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            onBlur={() => { if (!searchQuery) setShowSearch(false); }}
+                            onBlur={closeSearch}
                             autoFocus
                             className="w-full bg-transparent px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground outline-none"
                           />
@@ -405,10 +440,12 @@ export default function ProfilePage() {
                   <div>
                     <h3 className="text-sm font-semibold text-foreground mb-3">Anime</h3>
                     <div className="flex gap-3 overflow-x-auto pb-2 -mx-1 px-1 snap-x snap-mandatory">
-                      {["Naruto", "Demon Slayer", "Noragami", "Your Lie in April", "Your Name", "Apothecary Diaries"].map((a) => (
-                        <div key={a} className="snap-start shrink-0 w-32 sm:w-36 liquid-glass rounded-xl p-3 flex flex-col items-center text-center">
-                          <div className="w-14 h-14 rounded-full bg-muted/40 flex items-center justify-center text-lg mb-2">🌸</div>
-                          <p className="text-xs font-medium text-foreground leading-tight">{a}</p>
+                      {animeList.map((a) => (
+                        <div key={a.name} className="snap-start shrink-0 w-32 sm:w-36 liquid-glass rounded-xl p-2 flex flex-col items-center text-center">
+                          <div className="w-full aspect-square rounded-lg overflow-hidden mb-2 border border-white/10">
+                            <img src={a.img} alt={a.name} loading="lazy" className="w-full h-full object-cover" />
+                          </div>
+                          <p className="text-xs font-medium text-foreground leading-tight">{a.name}</p>
                         </div>
                       ))}
                     </div>
@@ -417,10 +454,12 @@ export default function ProfilePage() {
                   <div>
                     <h3 className="text-sm font-semibold text-foreground mb-3">Games</h3>
                     <div className="flex gap-3 overflow-x-auto pb-2 -mx-1 px-1 snap-x snap-mandatory">
-                      {["GTA 5", "Minecraft", "Roblox", "Resident Evil 3 Bio Hazard"].map((g) => (
-                        <div key={g} className="snap-start shrink-0 w-32 sm:w-36 liquid-glass rounded-xl p-3 flex flex-col items-center text-center">
-                          <div className="w-14 h-14 rounded-full bg-muted/40 flex items-center justify-center text-lg mb-2">🎮</div>
-                          <p className="text-xs font-medium text-foreground leading-tight">{g}</p>
+                      {gameList.map((g) => (
+                        <div key={g.name} className="snap-start shrink-0 w-32 sm:w-36 liquid-glass rounded-xl p-2 flex flex-col items-center text-center">
+                          <div className="w-full aspect-square rounded-lg overflow-hidden mb-2 border border-white/10">
+                            <img src={g.img} alt={g.name} loading="lazy" className="w-full h-full object-cover" />
+                          </div>
+                          <p className="text-xs font-medium text-foreground leading-tight">{g.name}</p>
                         </div>
                       ))}
                     </div>
