@@ -157,15 +157,13 @@ export default function ProfilePage() {
 
           {/* Main Profile Content - Left on desktop */}
           <div className="flex-1 lg:pr-8 lg:border-r lg:border-border/30 max-w-2xl mx-auto lg:mx-0 w-full order-1">
-            {/* Banner - 16:9 ratio above profile picture */}
-            <div className="mx-auto max-w-md">
-              <div className="relative w-full overflow-hidden rounded-xl border border-white/15" style={{ aspectRatio: '16 / 9' }}>
-                <img
-                  src={bannerImg}
-                  alt="Banner"
-                  className="absolute inset-0 w-full h-full object-cover"
-                />
-              </div>
+            {/* Banner - natural ratio, subtle white border */}
+            <div className="w-full overflow-hidden rounded-xl border border-white/15">
+              <img
+                src={bannerImg}
+                alt="Banner"
+                className="block w-full h-auto"
+              />
             </div>
 
             {/* Avatar with decoration and status */}
@@ -221,21 +219,15 @@ export default function ProfilePage() {
                 href={DISCORD_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block"
+                className="liquid-glass flex items-center justify-center w-full py-3.5 rounded-xl text-foreground font-semibold text-base"
               >
-                <HoverBorderGradient
-                  as="div"
-                  containerClassName="w-full scan-glow"
-                  className="bg-transparent text-foreground"
-                >
-                  Join Discord
-                </HoverBorderGradient>
+                Join Discord
               </a>
               <a
                 href={YOUTUBE_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover-glow flex items-center justify-center w-full py-3.5 rounded-xl bg-secondary text-secondary-foreground font-semibold text-base border border-white/15 transition-colors"
+                className="liquid-glass flex items-center justify-center w-full py-3.5 rounded-xl text-foreground font-semibold text-base"
               >
                 Subscribe To Youtube
               </a>

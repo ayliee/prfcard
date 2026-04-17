@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useMemo } from "react";
 import { Play, Pause, SkipBack, SkipForward } from "lucide-react";
 import coverImg from "@/assets/moonlight-cover.jpeg";
 
@@ -8,13 +8,26 @@ const SONG = {
   audioUrl: "/moonlight.mp3",
 };
 
-const LYRICS = [
-  "Spotlight, uh, moonlight, uh",
-  "Nigga, why you trippin'? Get your mood right",
-  "From the bottom, watch how I ascend",
-  "Catch a vibe, ride the wave with me",
-  "Moonlight on my skin, I shine",
-  "Lonely nights, I do this all the time",
+// Time-synced lyrics [seconds, line]
+const LYRICS: { time: number; text: string }[] = [
+  { time: 0, text: "" },
+  { time: 8, text: "Spotlight, uh, moonlight, uh" },
+  { time: 13, text: "Nigga, why you trippin'? Get your mood right" },
+  { time: 18, text: "Spotlight, moonlight, nigga why you trippin'?" },
+  { time: 23, text: "Get your mood right, ayy" },
+  { time: 28, text: "Catch me ridin' 'round, with my woes" },
+  { time: 33, text: "She gon' give me brain up in the 4-4" },
+  { time: 38, text: "Knew the bitch was a hoe, ayy" },
+  { time: 43, text: "Knew the bitch was a hoe, oh-oh, ayy" },
+  { time: 48, text: "Spotlight, uh, moonlight, uh" },
+  { time: 53, text: "Nigga, why you trippin'? Get your mood right" },
+  { time: 58, text: "Spotlight, moonlight, nigga why you trippin'?" },
+  { time: 63, text: "Get your mood right, ayy" },
+  { time: 68, text: "Catch me ridin' 'round, with my woes" },
+  { time: 73, text: "She gon' give me brain up in the 4-4" },
+  { time: 78, text: "Knew the bitch was a hoe, ayy" },
+  { time: 83, text: "Knew the bitch was a hoe, oh-oh, ayy" },
+  { time: 88, text: "" },
 ];
 
 export default function MusicPlayer() {
@@ -22,29 +35,30 @@ export default function MusicPlayer() {
   const [progress, setProgress] = useState(0);
   const [duration, setDuration] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
-  const [lyricIndex, setLyricIndex] = useState(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setLyricIndex((i) => (i + 1) % LYRICS.length);
-    }, 4000);
-    return () => clearInterval(interval);
-  }, []);
   useEffect(() => {
     const audio = new Audio(SONG.audioUrl);
     audioRef.current = audio;
 
-    audio.addEventListener("loadedmetadata", () => setDuration(audio.duration));
-    audio.addEventListener("timeupdate", () => {
+    const onMeta = () => setDuration(audio.duration);
+    const onTime = () => {
       setCurrentTime(audio.currentTime);
       if (audio.duration) setProgress((audio.currentTime / audio.duration) * 100);
-    });
-    audio.addEventListener("ended", () => {
+    };
+    const onEnd = () => {
       setIsPlaying(false);
       setProgress(0);
       setCurrentTime(0);
-    });
+    };
+    const onPlay = () => setIsPlaying(true);
+    const onPause = () => setIsPlaying(false);
+
+    audio.addEventListener("loadedmetadata", onMeta);
+    audio.addEventListener("timeupdate", onTime);
+    audio.addEventListener("ended", onEnd);
+    audio.addEventListener("play", onPlay);
+    audio.addEventListener("pause", onPause);
 
     return () => {
       audio.pause();
@@ -52,14 +66,18 @@ export default function MusicPlayer() {
     };
   }, []);
 
-  const togglePlay = () => {
-    if (!audioRef.current) return;
-    if (isPlaying) {
-      audioRef.current.pause();
-    } else {
-      audioRef.current.play();
+  const togglePlay = async () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    try {
+      if (audio.paused) {
+        await audio.play();
+      } else {
+        audio.pause();
+      }
+    } catch {
+      // ignore play() interruption errors
     }
-    setIsPlaying(!isPlaying);
   };
 
   const formatTime = (t: number) => {
@@ -75,6 +93,16 @@ export default function MusicPlayer() {
     audioRef.current.currentTime = ratio * duration;
   };
 
+  const currentLyric = useMemo(() => {
+    if (!isPlaying) return "";
+    let line = "";
+    for (const l of LYRICS) {
+      if (currentTime >= l.time) line = l.text;
+      else break;
+    }
+    return line;
+  }, [currentTime, isPlaying]);
+
   return (
     <div className="h-full liquid-glass rounded-2xl p-4 flex flex-col justify-between overflow-hidden">
       <div className="w-full aspect-square rounded-xl overflow-hidden mb-3">
@@ -84,9 +112,11 @@ export default function MusicPlayer() {
         <h4 className="text-sm font-semibold text-foreground truncate">{SONG.title}</h4>
         <p className="text-xs text-muted-foreground truncate">{SONG.artist}</p>
         <div className="h-4 mt-1 overflow-hidden">
-          <p key={lyricIndex} className="lyric-line text-[10px] text-muted-foreground/80 truncate italic">
-            {LYRICS[lyricIndex]}
-          </p>
+          {currentLyric && (
+            <p key={currentLyric} className="lyric-line text-[10px] text-foreground/70 truncate italic">
+              {currentLyric}
+            </p>
+          )}
         </div>
       </div>
       <div className="mb-1">
