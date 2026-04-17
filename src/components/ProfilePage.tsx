@@ -134,6 +134,7 @@ export default function ProfilePage() {
   const tabs = [
     { label: "Home", id: "Home" },
     { label: "Projects", id: "Projects" },
+    { label: "Favorites", id: "Favorites" },
     { label: "Contact", id: "Contact" },
     { label: "About", id: "About" },
   ];
@@ -227,14 +228,12 @@ export default function ProfilePage() {
               >
                 Join Discord
               </a>
-              <a
-                href={YOUTUBE_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                onClick={() => setActiveTab("Favorites")}
                 className="liquid-glass flex items-center justify-center w-full py-3.5 rounded-xl text-foreground font-semibold text-base"
               >
-                Subscribe To Youtube
-              </a>
+                Favorites
+              </button>
             </div>
 
             {/* Social Icons */}
