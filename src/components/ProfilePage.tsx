@@ -10,6 +10,10 @@ import design2 from "@/assets/projects/design-2.png";
 import design3 from "@/assets/projects/design-3.png";
 import design4 from "@/assets/projects/design-4.png";
 import design5 from "@/assets/projects/design-5.jpg";
+import aegisAvatar from "@/assets/people/aegis.png";
+import leoAvatar from "@/assets/people/leo.png";
+import priyanshuAvatar from "@/assets/people/priyanshu.png";
+import hiroAvatar from "@/assets/people/hiro.png";
 
 const DISCORD_USER_ID = "544047377540186114";
 const DISCORD_LINK = "https://discord.gg/aerox";
