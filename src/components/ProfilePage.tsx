@@ -271,8 +271,8 @@ export default function ProfilePage() {
               </button>
             </div>
 
-            {/* Social Icons */}
-            <div className="flex items-center justify-center gap-5 mt-5">
+            {/* Social Icons - directly under Favorites button */}
+            <div className="flex items-center justify-center gap-5 mt-3">
               <a
                 href={YOUTUBE_LINK}
                 target="_blank"
@@ -474,8 +474,8 @@ export default function ProfilePage() {
                         { name: "Priyanshu", img: priyanshuAvatar },
                         { name: "Hiro", img: hiroAvatar },
                       ].map((p) => (
-                        <div key={p.name} className="snap-start shrink-0 w-32 sm:w-36 liquid-glass rounded-xl p-3 flex flex-col items-center text-center">
-                          <div className="w-16 h-16 rounded-full overflow-hidden mb-2 border border-white/15">
+                        <div key={p.name} className="snap-start shrink-0 w-32 sm:w-36 liquid-glass rounded-xl p-2 flex flex-col items-center text-center">
+                          <div className="w-full aspect-square rounded-lg overflow-hidden mb-2 border border-white/10">
                             <img src={p.img} alt={p.name} className="w-full h-full object-cover" />
                           </div>
                           <p className="text-xs font-medium text-foreground leading-tight">{p.name}</p>
