@@ -519,10 +519,10 @@ export default function ProfilePage() {
                     href={DISCORD_LINK}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-opacity"
+                    className="liquid-glass inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold"
                   >
-                    <DiscordIcon className="w-5 h-5" />
-                    Contact on Discord
+                    <DiscordIcon className="w-5 h-5 text-foreground" />
+                    <span className="shimmer-text">Contact on Discord</span>
                   </a>
                 </div>
               )}
