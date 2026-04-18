@@ -92,6 +92,18 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
+@font-face {
+  font-family: 'Retro Pixel';
+  src: url('/src/assets/fonts/RetroPixel.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+.font-retro-pixel {
+  font-family: 'Retro Pixel', 'Press Start 2P', monospace;
+}
+
 @layer base {
   * {
     border-color: var(--color-border);
