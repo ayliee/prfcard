@@ -190,7 +190,7 @@ export default function ProfilePage() {
   );
 
   return (
-    <div className="min-h-screen bg-background md:bento-bg">
+    <div className="min-h-screen bento-bg">
       {/* Layout */}
       <div className="relative max-w-6xl mx-auto px-4 py-6">
         <div className="flex flex-col lg:flex-row lg:gap-0 md:liquid-glass-strong md:rounded-3xl md:p-6 lg:p-8">
