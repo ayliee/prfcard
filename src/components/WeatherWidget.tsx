@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Cloud, Sun, CloudRain, CloudSnow, CloudLightning } from "lucide-react";
+import { Cloud, Sun, CloudRain, CloudSnow, CloudLightning, Droplets, Wind } from "lucide-react";
 
 interface WeatherData {
   temp: string;
@@ -63,8 +63,8 @@ export default function WeatherWidget() {
           <div className="relative z-10">
             <p className="text-sm text-muted-foreground">{weather.condition}</p>
             <div className="flex gap-3 mt-1 text-xs text-muted-foreground">
-              <span>💧 {weather.humidity}%</span>
-              <span>💨 {weather.wind} km/h</span>
+              <span className="inline-flex items-center gap-1"><Droplets className="w-3 h-3" /> {weather.humidity}%</span>
+              <span className="inline-flex items-center gap-1"><Wind className="w-3 h-3" /> {weather.wind} km/h</span>
             </div>
           </div>
         </>
