@@ -115,14 +115,9 @@
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
   }
 
-  /* Bento grid background pattern (desktop/tablet) */
+  /* Solid background */
   .bento-bg {
-    background-color: #0d0d0d;
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-    background-size: 64px 64px;
-    background-position: -1px -1px;
+    background-color: #0a0a0a;
   }
 
   /* Stronger liquid glass for big wrapper card — matches pill button feel */
