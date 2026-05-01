@@ -193,7 +193,7 @@ export default function ProfilePage() {
     <div className="min-h-screen bg-background md:bento-bg">
       {/* Layout */}
       <div className="relative max-w-6xl mx-auto px-4 py-6">
-        <div className="flex flex-col lg:flex-row lg:gap-0 md:liquid-glass md:rounded-3xl md:p-6 lg:p-8">
+        <div className="flex flex-col lg:flex-row lg:gap-0 md:liquid-glass-strong md:rounded-3xl md:p-6 lg:p-8">
 
 
           {/* Main Profile Content - Left on desktop */}
