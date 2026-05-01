@@ -190,10 +190,11 @@ export default function ProfilePage() {
   );
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background md:bento-bg">
       {/* Layout */}
-      <div className="relative max-w-6xl mx-auto px-4 pt-6">
-        <div className="flex flex-col lg:flex-row lg:gap-0">
+      <div className="relative max-w-6xl mx-auto px-4 py-6">
+        <div className="flex flex-col lg:flex-row lg:gap-0 md:liquid-glass md:rounded-3xl md:p-6 lg:p-8">
+
 
           {/* Main Profile Content - Left on desktop */}
           <div className="flex-1 lg:pr-8 lg:border-r lg:border-border/30 max-w-2xl mx-auto lg:mx-0 w-full order-1">
