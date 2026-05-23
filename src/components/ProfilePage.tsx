@@ -43,13 +43,18 @@ const gameList = [
 const DISCORD_USER_ID = "544047377540186114";
 const DISCORD_LINK = "https://discord.gg/aerox";
 const YOUTUBE_LINK = "https://youtube.com/@aeroxdevs";
+const GITHUB_LINK = "https://github.com/ayliee";
 
-const BIO_TEXT = "Graphic Designer, Web & Minecraft Developer.";
+const BIO_TEXT = "Developer, Telegram enthusiast & AI Engineer.";
 
 const webProjects = [
-  { title: "#1", url: "https://inamusic.in/", description: "Web project" },
-  { title: "#2", url: "https://evadexayliee.vercel.app/", description: "Portfolio site" },
-  { title: "#3", url: "https://strelixv2.vercel.app", description: "Web application" },
+  { title: "Luckpumpkin", url: "https://github.com/ayliee/Luckpumpkin", description: "LuckPerms for PumpkinMC servers (Java / Bukkit)" },
+  { title: "Silverpeek", url: "https://github.com/ayliee/Silverpeek", description: "Vanilla+ Minecraft server, 1.20–1.21.11" },
+  { title: "media-cli", url: "https://github.com/ayliee/media-cli", description: "Universal CLI media player (Rust)" },
+  { title: "Sqrilizz-Reports", url: "https://github.com/ayliee/Sqrilizz-Reports", description: "Player reporting via Telegram & Discord" },
+  { title: "SCL", url: "https://github.com/ayliee/SCL", description: "Sqrilizz Custom License" },
+  { title: "AccessPass", url: "https://github.com/ayliee/AccessPass", description: "Auto-advertising plugin for Paper 1.21.4 (Java)" },
+  { title: "SqrilizzLauncher", url: "https://github.com/ayliee/SqrilizzLauncher", description: "Custom launcher" },
 ];
 
 const designProjects = [
@@ -198,12 +203,12 @@ export default function ProfilePage() {
 
           {/* Main Profile Content - Left on desktop */}
           <div className="flex-1 lg:pr-8 lg:border-r lg:border-border/30 max-w-2xl mx-auto lg:mx-0 w-full order-1">
-            {/* Banner - natural ratio, subtle white border */}
-            <div className="w-full overflow-hidden rounded-xl border border-white/15">
+            {/* Banner - 17:6 aspect ratio (e.g. 680x240), subtle white border */}
+            <div className="w-full overflow-hidden rounded-xl border border-white/15 aspect-[17/6]">
               <img
                 src={bannerImg}
                 alt="Banner"
-                className="block w-full h-auto"
+                className="block w-full h-full object-cover"
               />
             </div>
 
@@ -241,7 +246,7 @@ export default function ProfilePage() {
 
             {/* Name & Bio */}
             <div className="text-center mt-4">
-              <h1 className="text-2xl sm:text-3xl font-retro-pixel shimmer-text">Ayliee</h1>
+              <h1 className="text-2xl sm:text-3xl font-retro-pixel shimmer-text">Sqrilizz</h1>
               <TypingBio />
             </div>
 
@@ -264,12 +269,14 @@ export default function ProfilePage() {
               >
                 Join Discord
               </a>
-              <button
-                onClick={() => setActiveTab("Favorites")}
+              <a
+                href={GITHUB_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="liquid-glass flex items-center justify-center w-full py-3.5 rounded-xl text-foreground font-semibold text-base"
               >
-                Favorites
-              </button>
+                GitHub
+              </a>
             </div>
 
             {/* Social Icons - directly under Favorites button */}
@@ -293,7 +300,7 @@ export default function ProfilePage() {
             </div>
 
             {/* Tabs */}
-            <div className="flex items-center justify-center gap-6 sm:gap-8 mt-8 border-b border-border">
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 sm:gap-x-8 mt-8 border-b border-border">
               {tabs.map((tab) => (
                 <button
                   key={tab.id}
@@ -532,12 +539,12 @@ export default function ProfilePage() {
                 <div className="text-center space-y-4">
                   <h2 className="text-xl font-bold text-foreground">About Me</h2>
                   <p className="text-muted-foreground text-sm max-w-md mx-auto leading-relaxed">
-                    I'm Ayliee — a 20-year-old graphic designer, web developer, and Minecraft developer with 4 years of experience. I create Discord bots, design banners and thumbnails, and build modern web applications.
+                    I'm Sqrilizz — a 14-year-old full-stack developer, Telegram enthusiast & AI engineer based in Tallinn, Estonia. I build Minecraft plugins, CLI tools, and bots, and tinker with AI on the side.
                   </p>
                   <div className="max-w-md mx-auto">
                     <h3 className="text-sm font-semibold text-foreground mb-3">Skills & Tools</h3>
                     <div className="flex flex-wrap justify-center gap-2">
-                      {["TypeScript", "React", "Node.js", "JavaScript", "HTML", "CSS", "YML", "AI Development", "Alight Motion", "Pixel Lab", "Lightroom"].map((skill) => (
+                      {["TypeScript", "Rust", "Java", "Python", "Node.js", "AI Engineering", "Telegram Bots", "Minecraft Plugins", "VS Code", "Linux"].map((skill) => (
                         <span
                           key={skill}
                           className="px-3 py-1.5 text-xs font-medium rounded-full liquid-glass text-muted-foreground"

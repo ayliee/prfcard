@@ -3,8 +3,8 @@ import { Play, Pause, SkipBack, SkipForward } from "lucide-react";
 import coverImg from "@/assets/moonlight-cover.jpeg";
 
 const SONG = {
-  title: "Moonlight",
-  artist: "XXXTENTACION",
+  title: "Feel the way",
+  artist: "S3RL, No Hero & Ella",
   audioUrl: "/moonlight.mp3",
 };
 
