@@ -203,12 +203,12 @@ export default function ProfilePage() {
 
           {/* Main Profile Content - Left on desktop */}
           <div className="flex-1 lg:pr-8 lg:border-r lg:border-border/30 max-w-2xl mx-auto lg:mx-0 w-full order-1">
-            {/* Banner - natural ratio, subtle white border */}
-            <div className="w-full overflow-hidden rounded-xl border border-white/15">
+            {/* Banner - 17:6 aspect ratio (e.g. 680x240), subtle white border */}
+            <div className="w-full overflow-hidden rounded-xl border border-white/15 aspect-[17/6]">
               <img
                 src={bannerImg}
                 alt="Banner"
-                className="block w-full h-auto"
+                className="block w-full h-full object-cover"
               />
             </div>
 
