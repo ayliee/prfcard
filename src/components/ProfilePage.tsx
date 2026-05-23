@@ -539,12 +539,12 @@ export default function ProfilePage() {
                 <div className="text-center space-y-4">
                   <h2 className="text-xl font-bold text-foreground">About Me</h2>
                   <p className="text-muted-foreground text-sm max-w-md mx-auto leading-relaxed">
-                    I'm Ayliee — a 20-year-old graphic designer, web developer, and Minecraft developer with 4 years of experience. I create Discord bots, design banners and thumbnails, and build modern web applications.
+                    I'm Sqrilizz — a 14-year-old full-stack developer, Telegram enthusiast & AI engineer based in Tallinn, Estonia. I build Minecraft plugins, CLI tools, and bots, and tinker with AI on the side.
                   </p>
                   <div className="max-w-md mx-auto">
                     <h3 className="text-sm font-semibold text-foreground mb-3">Skills & Tools</h3>
                     <div className="flex flex-wrap justify-center gap-2">
-                      {["TypeScript", "React", "Node.js", "JavaScript", "HTML", "CSS", "YML", "AI Development", "Alight Motion", "Pixel Lab", "Lightroom"].map((skill) => (
+                      {["TypeScript", "Rust", "Java", "Python", "Node.js", "AI Engineering", "Telegram Bots", "Minecraft Plugins", "VS Code", "Linux"].map((skill) => (
                         <span
                           key={skill}
                           className="px-3 py-1.5 text-xs font-medium rounded-full liquid-glass text-muted-foreground"
