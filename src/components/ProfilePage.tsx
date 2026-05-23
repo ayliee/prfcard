@@ -95,7 +95,7 @@ function TypingBio() {
   }, []);
 
   return (
-    <p className="mt-1 text-muted-foreground text-sm sm:text-base max-w-md mx-auto lg:mx-0 min-h-[1.25rem]">
+    <p className="mt-1 text-muted-foreground text-sm sm:text-base max-w-md mx-auto min-h-[1.25rem]">
       {displayText}
       {showCursor && <span className="inline-block w-0.5 h-4 bg-muted-foreground ml-0.5 animate-pulse align-middle" />}
     </p>
@@ -208,7 +208,7 @@ export default function ProfilePage() {
             </div>
 
             {/* Avatar with decoration and status */}
-            <div className="flex justify-center lg:justify-start -mt-12 lg:ml-4">
+            <div className="flex justify-center -mt-12">
               <div className="relative">
                 {decorationUrl && (
                   <img
@@ -240,13 +240,13 @@ export default function ProfilePage() {
             </div>
 
             {/* Name & Bio */}
-            <div className="text-center lg:text-left mt-4">
+            <div className="text-center mt-4">
               <h1 className="text-2xl sm:text-3xl font-retro-pixel shimmer-text">Ayliee</h1>
               <TypingBio />
             </div>
 
             {/* Stats */}
-            <div className="flex items-center justify-center lg:justify-start gap-2 mt-3 text-sm text-muted-foreground">
+            <div className="flex items-center justify-center gap-2 mt-3 text-sm text-muted-foreground">
               <span>3k Subscribers</span>
               <span>•</span>
               <span>6 projects</span>
@@ -255,7 +255,7 @@ export default function ProfilePage() {
             </div>
 
             {/* CTA Buttons */}
-            <div className="mt-6 space-y-3 max-w-md mx-auto lg:mx-0">
+            <div className="mt-6 space-y-3 max-w-md mx-auto">
               <a
                 href={DISCORD_LINK}
                 target="_blank"
@@ -293,7 +293,7 @@ export default function ProfilePage() {
             </div>
 
             {/* Tabs */}
-            <div className="flex items-center justify-center lg:justify-start gap-6 sm:gap-8 mt-8 border-b border-border">
+            <div className="flex items-center justify-center gap-6 sm:gap-8 mt-8 border-b border-border">
               {tabs.map((tab) => (
                 <button
                   key={tab.id}
