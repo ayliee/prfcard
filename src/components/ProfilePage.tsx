@@ -95,7 +95,7 @@ function TypingBio() {
   }, []);
 
   return (
-    <p className="mt-1 text-muted-foreground text-sm sm:text-base max-w-md mx-auto lg:mx-0 min-h-[1.25rem]">
+    <p className="mt-1 text-muted-foreground text-sm sm:text-base max-w-md mx-auto min-h-[1.25rem]">
       {displayText}
       {showCursor && <span className="inline-block w-0.5 h-4 bg-muted-foreground ml-0.5 animate-pulse align-middle" />}
     </p>
