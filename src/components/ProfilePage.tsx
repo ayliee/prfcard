@@ -246,7 +246,7 @@ export default function ProfilePage() {
             </div>
 
             {/* Stats */}
-            <div className="flex items-center justify-center lg:justify-start gap-2 mt-3 text-sm text-muted-foreground">
+            <div className="flex items-center justify-center gap-2 mt-3 text-sm text-muted-foreground">
               <span>3k Subscribers</span>
               <span>•</span>
               <span>6 projects</span>
