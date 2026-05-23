@@ -55,7 +55,7 @@ export default function WeatherWidget() {
         <>
           <div className="flex items-start justify-between relative z-10">
             <div>
-              <p className="text-xs text-muted-foreground">Lahore</p>
+              <p className="text-xs text-muted-foreground">Tallinn</p>
               <p className="text-3xl font-bold text-foreground mt-1">{weather.temp}°C</p>
             </div>
             <IconComponent className="w-8 h-8 text-muted-foreground" />
