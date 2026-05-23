@@ -43,13 +43,18 @@ const gameList = [
 const DISCORD_USER_ID = "544047377540186114";
 const DISCORD_LINK = "https://discord.gg/aerox";
 const YOUTUBE_LINK = "https://youtube.com/@aeroxdevs";
+const GITHUB_LINK = "https://github.com/ayliee";
 
-const BIO_TEXT = "Graphic Designer, Web & Minecraft Developer.";
+const BIO_TEXT = "Developer, Telegram enthusiast & AI Engineer.";
 
 const webProjects = [
-  { title: "#1", url: "https://inamusic.in/", description: "Web project" },
-  { title: "#2", url: "https://evadexayliee.vercel.app/", description: "Portfolio site" },
-  { title: "#3", url: "https://strelixv2.vercel.app", description: "Web application" },
+  { title: "Luckpumpkin", url: "https://github.com/ayliee/Luckpumpkin", description: "LuckPerms for PumpkinMC servers (Java / Bukkit)" },
+  { title: "Silverpeek", url: "https://github.com/ayliee/Silverpeek", description: "Vanilla+ Minecraft server, 1.20–1.21.11" },
+  { title: "media-cli", url: "https://github.com/ayliee/media-cli", description: "Universal CLI media player (Rust)" },
+  { title: "Sqrilizz-Reports", url: "https://github.com/ayliee/Sqrilizz-Reports", description: "Player reporting via Telegram & Discord" },
+  { title: "SCL", url: "https://github.com/ayliee/SCL", description: "Sqrilizz Custom License" },
+  { title: "AccessPass", url: "https://github.com/ayliee/AccessPass", description: "Auto-advertising plugin for Paper 1.21.4 (Java)" },
+  { title: "SqrilizzLauncher", url: "https://github.com/ayliee/SqrilizzLauncher", description: "Custom launcher" },
 ];
 
 const designProjects = [
