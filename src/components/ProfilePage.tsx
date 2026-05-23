@@ -240,7 +240,7 @@ export default function ProfilePage() {
             </div>
 
             {/* Name & Bio */}
-            <div className="text-center lg:text-left mt-4">
+            <div className="text-center mt-4">
               <h1 className="text-2xl sm:text-3xl font-retro-pixel shimmer-text">Ayliee</h1>
               <TypingBio />
             </div>
