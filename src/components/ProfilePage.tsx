@@ -300,7 +300,7 @@ export default function ProfilePage() {
             </div>
 
             {/* Tabs */}
-            <div className="flex items-center justify-center gap-6 sm:gap-8 mt-8 border-b border-border">
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 sm:gap-x-8 mt-8 border-b border-border">
               {tabs.map((tab) => (
                 <button
                   key={tab.id}
