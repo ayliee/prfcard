@@ -269,12 +269,14 @@ export default function ProfilePage() {
               >
                 Join Discord
               </a>
-              <button
-                onClick={() => setActiveTab("Favorites")}
+              <a
+                href={GITHUB_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="liquid-glass flex items-center justify-center w-full py-3.5 rounded-xl text-foreground font-semibold text-base"
               >
-                Favorites
-              </button>
+                GitHub
+              </a>
             </div>
 
             {/* Social Icons - directly under Favorites button */}
