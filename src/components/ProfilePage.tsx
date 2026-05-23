@@ -255,7 +255,7 @@ export default function ProfilePage() {
             </div>
 
             {/* CTA Buttons */}
-            <div className="mt-6 space-y-3 max-w-md mx-auto lg:mx-0">
+            <div className="mt-6 space-y-3 max-w-md mx-auto">
               <a
                 href={DISCORD_LINK}
                 target="_blank"
