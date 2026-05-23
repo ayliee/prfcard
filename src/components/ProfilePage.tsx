@@ -208,7 +208,7 @@ export default function ProfilePage() {
             </div>
 
             {/* Avatar with decoration and status */}
-            <div className="flex justify-center lg:justify-start -mt-12 lg:ml-4">
+            <div className="flex justify-center -mt-12">
               <div className="relative">
                 {decorationUrl && (
                   <img
