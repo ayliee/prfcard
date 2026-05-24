@@ -459,58 +459,8 @@ export default function ProfilePage() {
                 </div>
               )}
 
-              {activeTab === "Favorites" && (
-                <div className="space-y-6">
-                  <h2 className="text-xl font-bold text-foreground text-center lg:text-left">Favorites</h2>
 
-                  <div>
-                    <h3 className="text-sm font-semibold text-foreground mb-3">Anime</h3>
-                    <div className="flex gap-3 overflow-x-auto pb-2 -mx-1 px-1 snap-x snap-mandatory">
-                      {animeList.map((a) => (
-                        <div key={a.name} className="snap-start shrink-0 w-32 sm:w-36 liquid-glass rounded-xl p-2 flex flex-col items-center text-center">
-                          <div className="w-full aspect-square rounded-lg overflow-hidden mb-2 border border-white/10">
-                            <img src={a.img} alt={a.name} loading="lazy" className="w-full h-full object-cover" />
-                          </div>
-                          <p className="text-xs font-medium text-foreground leading-tight">{a.name}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
 
-                  <div>
-                    <h3 className="text-sm font-semibold text-foreground mb-3">Games</h3>
-                    <div className="flex gap-3 overflow-x-auto pb-2 -mx-1 px-1 snap-x snap-mandatory">
-                      {gameList.map((g) => (
-                        <div key={g.name} className="snap-start shrink-0 w-32 sm:w-36 liquid-glass rounded-xl p-2 flex flex-col items-center text-center">
-                          <div className="w-full aspect-square rounded-lg overflow-hidden mb-2 border border-white/10">
-                            <img src={g.img} alt={g.name} loading="lazy" className="w-full h-full object-cover" />
-                          </div>
-                          <p className="text-xs font-medium text-foreground leading-tight">{g.name}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <h3 className="text-sm font-semibold text-foreground mb-3">People</h3>
-                    <div className="flex gap-3 overflow-x-auto pb-2 -mx-1 px-1 snap-x snap-mandatory">
-                      {[
-                        { name: "Aegis", img: aegisAvatar },
-                        { name: "Leo", img: leoAvatar },
-                        { name: "Priyanshu", img: priyanshuAvatar },
-                        { name: "Hiro", img: hiroAvatar },
-                      ].map((p) => (
-                        <div key={p.name} className="snap-start shrink-0 w-32 sm:w-36 liquid-glass rounded-xl p-2 flex flex-col items-center text-center">
-                          <div className="w-full aspect-square rounded-lg overflow-hidden mb-2 border border-white/10">
-                            <img src={p.img} alt={p.name} className="w-full h-full object-cover" />
-                          </div>
-                          <p className="text-xs font-medium text-foreground leading-tight">{p.name}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              )}
 
               {activeTab === "Contact" && (
                 <div className="text-center space-y-6">
