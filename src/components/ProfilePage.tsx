@@ -505,7 +505,7 @@ export default function ProfilePage() {
 
               {activeTab === "About" && (
                 <div className="text-center space-y-4">
-                  <h2 className="text-xl font-bold text-foreground">About Me</h2>
+                  <h2 className="text-xl font-bold text-foreground"><TextReveal text="About Me" /></h2>
                   <p className="text-muted-foreground text-sm max-w-md mx-auto leading-relaxed">
                     I'm Ayliee — a full-stack developer, designing enthusiast & AI engineer. I build Minecraft plugins, CLI tools, and bots, and tinker with AI on the side.
                   </p>
