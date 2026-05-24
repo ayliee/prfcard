@@ -188,7 +188,6 @@ export default function ProfilePage() {
   const tabs = [
     { label: "Home", id: "Home" },
     { label: "Projects", id: "Projects" },
-    { label: "Favorites", id: "Favorites" },
     { label: "Contact", id: "Contact" },
     { label: "About", id: "About" },
   ];
