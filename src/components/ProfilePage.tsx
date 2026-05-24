@@ -353,6 +353,9 @@ export default function ProfilePage() {
 
               {activeTab === "Projects" && (
                 <div>
+                  <h2 className="text-xl font-bold text-foreground text-center lg:text-left mb-4">
+                    <TextReveal text="Projects" />
+                  </h2>
                   <div className="flex items-center gap-3 mb-6">
                     <div className="flex rounded-lg border border-border overflow-hidden">
                       <button
