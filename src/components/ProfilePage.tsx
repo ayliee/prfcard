@@ -545,7 +545,7 @@ export default function ProfilePage() {
                 <div className="text-center space-y-4">
                   <h2 className="text-xl font-bold text-foreground">About Me</h2>
                   <p className="text-muted-foreground text-sm max-w-md mx-auto leading-relaxed">
-                    I'm Sqrilizz — a 14-year-old full-stack developer, Telegram enthusiast & AI engineer based in Tallinn, Estonia. I build Minecraft plugins, CLI tools, and bots, and tinker with AI on the side.
+                    I'm Ayliee — a full-stack developer, designing enthusiast & AI engineer. I build Minecraft plugins, CLI tools, and bots, and tinker with AI on the side.
                   </p>
                   <div className="max-w-md mx-auto">
                     <h3 className="text-sm font-semibold text-foreground mb-3">Skills & Tools</h3>
