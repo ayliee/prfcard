@@ -12,35 +12,7 @@ import design2 from "@/assets/projects/design-2.png";
 import design3 from "@/assets/projects/design-3.png";
 import design4 from "@/assets/projects/design-4.png";
 import design5 from "@/assets/projects/design-5.jpg";
-import aegisAvatar from "@/assets/people/aegis.png";
-import leoAvatar from "@/assets/people/leo.png";
-import priyanshuAvatar from "@/assets/people/priyanshu.png";
-import hiroAvatar from "@/assets/people/hiro.jpg";
-import animeNaruto from "@/assets/anime/naruto.jpg";
-import animeDemon from "@/assets/anime/demon-slayer.jpg";
-import animeNoragami from "@/assets/anime/noragami.jpg";
-import animeYourLie from "@/assets/anime/your-lie.jpg";
-import animeYourName from "@/assets/anime/your-name.jpg";
-import animeApothecary from "@/assets/anime/apothecary.jpg";
-import gameGta from "@/assets/games/gta5.jpg";
-import gameMc from "@/assets/games/minecraft.jpg";
-import gameRoblox from "@/assets/games/roblox.jpg";
-import gameRe3 from "@/assets/games/re3.jpg";
 
-const animeList = [
-  { name: "Naruto", img: animeNaruto },
-  { name: "Demon Slayer", img: animeDemon },
-  { name: "Noragami", img: animeNoragami },
-  { name: "Your Lie in April", img: animeYourLie },
-  { name: "Your Name", img: animeYourName },
-  { name: "Apothecary Diaries", img: animeApothecary },
-];
-const gameList = [
-  { name: "GTA 5", img: gameGta },
-  { name: "Minecraft", img: gameMc },
-  { name: "Roblox", img: gameRoblox },
-  { name: "Resident Evil 3", img: gameRe3 },
-];
 
 const DISCORD_USER_ID = "544047377540186114";
 const DISCORD_LINK = "https://discord.gg/aerox";
