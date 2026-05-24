@@ -212,14 +212,15 @@ export default function ProfilePage() {
   );
 
   return (
-    <div className="min-h-screen bento-bg">
+    <div className="h-screen overflow-hidden bento-bg">
       {/* Layout */}
-      <div className="relative max-w-6xl mx-auto px-4 py-6">
-        <div className="flex flex-col lg:flex-row lg:gap-0 liquid-glass-strong rounded-2xl p-4 md:p-6 lg:p-8">
+      <div className="relative max-w-6xl mx-auto px-4 py-4 h-full">
+        <div className="flex flex-col lg:flex-row lg:gap-0 liquid-glass-strong rounded-2xl p-4 md:p-5 lg:p-6 h-full overflow-hidden">
 
 
           {/* Main Profile Content - Left on desktop */}
-          <div className="flex-1 lg:pr-8 lg:border-r lg:border-border/30 max-w-2xl mx-auto lg:mx-0 w-full order-1">
+          <div className="flex-1 lg:pr-6 lg:border-r lg:border-border/30 max-w-2xl mx-auto lg:mx-0 w-full order-1 overflow-y-auto pr-1">
+
             {/* Banner - 17:6 aspect ratio (e.g. 680x240), subtle white border */}
             <div className="w-full overflow-hidden rounded-xl border border-white/15 aspect-[17/6]">
               <img
