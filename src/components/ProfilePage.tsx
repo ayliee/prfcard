@@ -335,10 +335,6 @@ export default function ProfilePage() {
                     Check out my projects, or get in touch via the Contact tab.
                   </p>
 
-                  {/* Bento Grid - Mobile only */}
-                  <div className="lg:hidden mt-6">
-                    <BentoGrid />
-                  </div>
                 </div>
               )}
 
