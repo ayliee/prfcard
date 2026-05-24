@@ -465,7 +465,7 @@ export default function ProfilePage() {
               {activeTab === "Contact" && (
                 <div className="text-center space-y-6">
                   <Mail className="w-10 h-10 text-muted-foreground mx-auto" />
-                  <h2 className="text-xl font-bold text-foreground">Get in Touch</h2>
+                  <h2 className="text-xl font-bold text-foreground"><TextReveal text="Get in Touch" /></h2>
                   <div className="space-y-3 max-w-sm mx-auto">
                     <div className="flex items-center gap-3 p-4 rounded-xl liquid-glass">
                       <DiscordIcon className="w-5 h-5 text-muted-foreground shrink-0" />
