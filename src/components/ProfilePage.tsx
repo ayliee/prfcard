@@ -47,7 +47,7 @@ const DISCORD_LINK = "https://discord.gg/aerox";
 const YOUTUBE_LINK = "https://youtube.com/@aeroxdevs";
 const GITHUB_LINK = "https://github.com/ayliee";
 
-const BIO_TEXT = "Developer, Telegram enthusiast & AI Engineer.";
+const BIO_TEXT = "Developer, Designing Enthusiast & AI Engineer.";
 
 const webProjects = [
   { title: "Luckpumpkin", url: "https://github.com/ayliee/Luckpumpkin", description: "LuckPerms for PumpkinMC servers (Java / Bukkit)" },
