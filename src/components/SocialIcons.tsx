@@ -1,7 +1,7 @@
 import { Github, Instagram, Mail } from "lucide-react";
 
 const socials = [
-  { icon: Instagram, href: "https://instagram.com/ayliee", label: "Instagram" },
+  { icon: Instagram, href: "https://www.instagram.com/arcticayl/", label: "Instagram" },
   { icon: Github, href: "https://github.com/ayliee", label: "GitHub" },
   { icon: Mail, href: "mailto:arcticayl@gmail.com", label: "Mail" },
 ];

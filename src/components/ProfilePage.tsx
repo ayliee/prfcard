@@ -12,35 +12,7 @@ import design2 from "@/assets/projects/design-2.png";
 import design3 from "@/assets/projects/design-3.png";
 import design4 from "@/assets/projects/design-4.png";
 import design5 from "@/assets/projects/design-5.jpg";
-import aegisAvatar from "@/assets/people/aegis.png";
-import leoAvatar from "@/assets/people/leo.png";
-import priyanshuAvatar from "@/assets/people/priyanshu.png";
-import hiroAvatar from "@/assets/people/hiro.jpg";
-import animeNaruto from "@/assets/anime/naruto.jpg";
-import animeDemon from "@/assets/anime/demon-slayer.jpg";
-import animeNoragami from "@/assets/anime/noragami.jpg";
-import animeYourLie from "@/assets/anime/your-lie.jpg";
-import animeYourName from "@/assets/anime/your-name.jpg";
-import animeApothecary from "@/assets/anime/apothecary.jpg";
-import gameGta from "@/assets/games/gta5.jpg";
-import gameMc from "@/assets/games/minecraft.jpg";
-import gameRoblox from "@/assets/games/roblox.jpg";
-import gameRe3 from "@/assets/games/re3.jpg";
 
-const animeList = [
-  { name: "Naruto", img: animeNaruto },
-  { name: "Demon Slayer", img: animeDemon },
-  { name: "Noragami", img: animeNoragami },
-  { name: "Your Lie in April", img: animeYourLie },
-  { name: "Your Name", img: animeYourName },
-  { name: "Apothecary Diaries", img: animeApothecary },
-];
-const gameList = [
-  { name: "GTA 5", img: gameGta },
-  { name: "Minecraft", img: gameMc },
-  { name: "Roblox", img: gameRoblox },
-  { name: "Resident Evil 3", img: gameRe3 },
-];
 
 const DISCORD_USER_ID = "544047377540186114";
 const DISCORD_LINK = "https://discord.gg/aerox";
@@ -50,13 +22,15 @@ const GITHUB_LINK = "https://github.com/ayliee";
 const BIO_TEXT = "Developer, Designing Enthusiast & AI Engineer.";
 
 const webProjects = [
+  { title: "Evadex", url: "https://evadexayliee.vercel.app", description: "evadexayliee.vercel.app" },
+  { title: "Inamusic", url: "https://inamusic.in/", description: "inamusic.in" },
+  { title: "Strelix v2", url: "https://strelixv2.vercel.app/", description: "strelixv2.vercel.app" },
+  { title: "Ayliee.dev", url: "https://ayliee.dev/", description: "ayliee.dev" },
   { title: "Luckpumpkin", url: "https://github.com/ayliee/Luckpumpkin", description: "LuckPerms for PumpkinMC servers (Java / Bukkit)" },
   { title: "Silverpeek", url: "https://github.com/ayliee/Silverpeek", description: "Vanilla+ Minecraft server, 1.20–1.21.11" },
   { title: "media-cli", url: "https://github.com/ayliee/media-cli", description: "Universal CLI media player (Rust)" },
   { title: "Sqrilizz-Reports", url: "https://github.com/ayliee/Sqrilizz-Reports", description: "Player reporting via Telegram & Discord" },
-  { title: "SCL", url: "https://github.com/ayliee/SCL", description: "Sqrilizz Custom License" },
   { title: "AccessPass", url: "https://github.com/ayliee/AccessPass", description: "Auto-advertising plugin for Paper 1.21.4 (Java)" },
-  { title: "SqrilizzLauncher", url: "https://github.com/ayliee/SqrilizzLauncher", description: "Custom launcher" },
 ];
 
 const designProjects = [
@@ -106,6 +80,16 @@ function TypingBio() {
       {displayText}
       {showCursor && <span className="inline-block w-0.5 h-4 bg-muted-foreground ml-0.5 animate-pulse align-middle" />}
     </p>
+  );
+}
+
+function TextReveal({ text, className }: { text: string; className?: string }) {
+  return (
+    <span className={`text-reveal ${className ?? ""}`} aria-label={text}>
+      {Array.from(text).map((ch, i) => (
+        <span key={i} style={{ animationDelay: `${i * 30}ms` }}>{ch}</span>
+      ))}
+    </span>
   );
 }
 
@@ -176,7 +160,6 @@ export default function ProfilePage() {
   const tabs = [
     { label: "Home", id: "Home" },
     { label: "Projects", id: "Projects" },
-    { label: "Favorites", id: "Favorites" },
     { label: "Contact", id: "Contact" },
     { label: "About", id: "About" },
   ];
@@ -201,14 +184,15 @@ export default function ProfilePage() {
   );
 
   return (
-    <div className="min-h-screen bento-bg">
+    <div className="h-screen overflow-hidden bento-bg">
       {/* Layout */}
-      <div className="relative max-w-6xl mx-auto px-4 py-6">
-        <div className="flex flex-col lg:flex-row lg:gap-0 liquid-glass-strong rounded-2xl p-4 md:p-6 lg:p-8">
+      <div className="relative max-w-6xl mx-auto px-4 py-4 h-full">
+        <div className="flex flex-col lg:flex-row lg:gap-0 liquid-glass-strong rounded-2xl p-4 md:p-5 lg:p-6 h-full overflow-hidden">
 
 
           {/* Main Profile Content - Left on desktop */}
-          <div className="flex-1 lg:pr-8 lg:border-r lg:border-border/30 max-w-2xl mx-auto lg:mx-0 w-full order-1">
+          <div className="flex-1 lg:pr-6 lg:border-r lg:border-border/30 max-w-2xl mx-auto lg:mx-0 w-full order-1 overflow-y-auto pr-1">
+
             {/* Banner - 17:6 aspect ratio (e.g. 680x240), subtle white border */}
             <div className="w-full overflow-hidden rounded-xl border border-white/15 aspect-[17/6]">
               <img
@@ -330,9 +314,11 @@ export default function ProfilePage() {
               <div className="tab-content-enter">
               {activeTab === "Home" && (
                 <div className="space-y-4">
-                  <h2 className="text-xl font-bold text-foreground text-center lg:text-left">Welcome!</h2>
+                  <h2 className="text-xl font-bold text-foreground text-center lg:text-left">
+                    <TextReveal text="Welcome!" />
+                  </h2>
                   <p className="text-muted-foreground text-sm text-center lg:text-left">
-                    Check out my projects, or get in touch via the Contact tab.
+                    <TextReveal text="Check out my projects, or get in touch via the Contact tab." />
                   </p>
 
                 </div>
@@ -340,6 +326,9 @@ export default function ProfilePage() {
 
               {activeTab === "Projects" && (
                 <div>
+                  <h2 className="text-xl font-bold text-foreground text-center lg:text-left mb-4">
+                    <TextReveal text="Projects" />
+                  </h2>
                   <div className="flex items-center gap-3 mb-6">
                     <div className="flex rounded-lg border border-border overflow-hidden">
                       <button
@@ -443,63 +432,13 @@ export default function ProfilePage() {
                 </div>
               )}
 
-              {activeTab === "Favorites" && (
-                <div className="space-y-6">
-                  <h2 className="text-xl font-bold text-foreground text-center lg:text-left">Favorites</h2>
 
-                  <div>
-                    <h3 className="text-sm font-semibold text-foreground mb-3">Anime</h3>
-                    <div className="flex gap-3 overflow-x-auto pb-2 -mx-1 px-1 snap-x snap-mandatory">
-                      {animeList.map((a) => (
-                        <div key={a.name} className="snap-start shrink-0 w-32 sm:w-36 liquid-glass rounded-xl p-2 flex flex-col items-center text-center">
-                          <div className="w-full aspect-square rounded-lg overflow-hidden mb-2 border border-white/10">
-                            <img src={a.img} alt={a.name} loading="lazy" className="w-full h-full object-cover" />
-                          </div>
-                          <p className="text-xs font-medium text-foreground leading-tight">{a.name}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
 
-                  <div>
-                    <h3 className="text-sm font-semibold text-foreground mb-3">Games</h3>
-                    <div className="flex gap-3 overflow-x-auto pb-2 -mx-1 px-1 snap-x snap-mandatory">
-                      {gameList.map((g) => (
-                        <div key={g.name} className="snap-start shrink-0 w-32 sm:w-36 liquid-glass rounded-xl p-2 flex flex-col items-center text-center">
-                          <div className="w-full aspect-square rounded-lg overflow-hidden mb-2 border border-white/10">
-                            <img src={g.img} alt={g.name} loading="lazy" className="w-full h-full object-cover" />
-                          </div>
-                          <p className="text-xs font-medium text-foreground leading-tight">{g.name}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <h3 className="text-sm font-semibold text-foreground mb-3">People</h3>
-                    <div className="flex gap-3 overflow-x-auto pb-2 -mx-1 px-1 snap-x snap-mandatory">
-                      {[
-                        { name: "Aegis", img: aegisAvatar },
-                        { name: "Leo", img: leoAvatar },
-                        { name: "Priyanshu", img: priyanshuAvatar },
-                        { name: "Hiro", img: hiroAvatar },
-                      ].map((p) => (
-                        <div key={p.name} className="snap-start shrink-0 w-32 sm:w-36 liquid-glass rounded-xl p-2 flex flex-col items-center text-center">
-                          <div className="w-full aspect-square rounded-lg overflow-hidden mb-2 border border-white/10">
-                            <img src={p.img} alt={p.name} className="w-full h-full object-cover" />
-                          </div>
-                          <p className="text-xs font-medium text-foreground leading-tight">{p.name}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              )}
 
               {activeTab === "Contact" && (
                 <div className="text-center space-y-6">
                   <Mail className="w-10 h-10 text-muted-foreground mx-auto" />
-                  <h2 className="text-xl font-bold text-foreground">Get in Touch</h2>
+                  <h2 className="text-xl font-bold text-foreground"><TextReveal text="Get in Touch" /></h2>
                   <div className="space-y-3 max-w-sm mx-auto">
                     <div className="flex items-center gap-3 p-4 rounded-xl liquid-glass">
                       <DiscordIcon className="w-5 h-5 text-muted-foreground shrink-0" />
@@ -539,7 +478,7 @@ export default function ProfilePage() {
 
               {activeTab === "About" && (
                 <div className="text-center space-y-4">
-                  <h2 className="text-xl font-bold text-foreground">About Me</h2>
+                  <h2 className="text-xl font-bold text-foreground"><TextReveal text="About Me" /></h2>
                   <p className="text-muted-foreground text-sm max-w-md mx-auto leading-relaxed">
                     I'm Ayliee — a full-stack developer, designing enthusiast & AI engineer. I build Minecraft plugins, CLI tools, and bots, and tinker with AI on the side.
                   </p>
@@ -562,8 +501,8 @@ export default function ProfilePage() {
             </div>
           </div>
 
-          {/* Bento Grid - shown on all devices: stacks below on mobile, side panel on desktop */}
-          <div className="w-full lg:w-80 xl:w-96 lg:sticky lg:top-8 lg:self-start lg:pl-8 mt-6 lg:mt-0 order-2">
+          {/* Bento Grid - side panel on desktop, stacks below on mobile */}
+          <div className="w-full lg:w-80 xl:w-96 lg:pl-6 mt-4 lg:mt-0 order-2 overflow-y-auto pr-1">
             <BentoGrid />
           </div>
         </div>

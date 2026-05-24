@@ -13,7 +13,7 @@ interface Project {
 const featured: Project[] = [
   {
     title: "AutoAdvertisingPO",
-    description: "Minecraft plugin that automatically sends advertising messages to server chat with customizable content and timing intervals.",
+    description: "Minecraft plugin that automatically sends advertising messages to server chat.",
     language: "Java",
     stars: 0,
     url: "https://github.com/ayliee/AccessPass",
@@ -21,7 +21,7 @@ const featured: Project[] = [
   },
   {
     title: "QuantumKit",
-    description: "QuantumKit v6.2 - Modular Testing Framework 10+ specialized tools: Discord utilities, network testing, features modules.",
+    description: "Modular testing framework with 10+ specialized tools.",
     language: "Python",
     stars: 1,
     url: "https://github.com/ayliee",
@@ -29,8 +29,8 @@ const featured: Project[] = [
   },
   {
     title: "Sqrilizz Headcam",
-    description: "[1.21.1-1.21.8] Revolutionary mod that allows you to see webcam directly in the game.",
-    language: "social",
+    description: "Mod that lets you see your webcam directly in Minecraft.",
+    language: "Java",
     stars: 0,
     url: "https://github.com/ayliee",
     initials: "HC",
@@ -38,7 +38,7 @@ const featured: Project[] = [
   },
   {
     title: "media-cli",
-    description: "Universal CLI media player written in Rust. Plays audio and video from any source.",
+    description: "Universal CLI media player written in Rust.",
     language: "Rust",
     stars: 0,
     url: "https://github.com/ayliee/media-cli",
@@ -47,42 +47,47 @@ const featured: Project[] = [
 ];
 
 export default function FeaturedProjects() {
+  // Duplicate list to create seamless marquee loop
+  const loop = [...featured, ...featured];
+
   return (
-    <div className="liquid-glass rounded-2xl p-4 sm:p-5">
-      <h3 className="text-sm sm:text-base font-semibold text-foreground mb-3">Featured Projects</h3>
-      <div className="flex gap-3 overflow-x-auto pb-2 -mx-1 px-1 snap-x snap-mandatory">
-        {featured.map((p) => (
-          <a
-            key={p.title}
-            href={p.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="snap-start shrink-0 w-56 sm:w-60 rounded-xl p-3 bg-white/[0.02] border border-white/10 hover:bg-white/[0.05] hover:border-white/20 transition-all duration-200 flex flex-col"
-          >
-            <div className="flex items-start justify-between mb-2">
-              <div
-                className="w-9 h-9 rounded-lg flex items-center justify-center text-xs font-bold text-white shrink-0"
-                style={{ background: p.bgColor || "#1f1f1f" }}
-              >
-                {p.initials}
+    <div className="liquid-glass rounded-2xl p-3 sm:p-4">
+      <h3 className="text-xs sm:text-sm font-semibold text-foreground mb-2">Featured Projects</h3>
+      <div className="marquee group overflow-hidden">
+        <div className="marquee-track flex gap-3 w-max">
+          {loop.map((p, i) => (
+            <a
+              key={`${p.title}-${i}`}
+              href={p.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="marquee-item shrink-0 w-44 rounded-xl p-2.5 bg-white/[0.02] border border-white/10 hover:bg-white/[0.06] hover:border-white/20 transition-all duration-200 flex flex-col"
+            >
+              <div className="flex items-start justify-between mb-1.5">
+                <div
+                  className="w-7 h-7 rounded-md flex items-center justify-center text-[10px] font-bold text-white shrink-0"
+                  style={{ background: p.bgColor || "#1f1f1f" }}
+                >
+                  {p.initials}
+                </div>
+                <div className="flex items-center gap-1.5 text-muted-foreground text-[10px]">
+                  <span className="inline-flex items-center gap-0.5">
+                    <Star className="w-2.5 h-2.5" />
+                    {p.stars}
+                  </span>
+                  <Github className="w-3 h-3" />
+                </div>
               </div>
-              <div className="flex items-center gap-2 text-muted-foreground text-xs">
-                <span className="inline-flex items-center gap-0.5">
-                  <Star className="w-3 h-3" />
-                  {p.stars}
+              <h4 className="text-xs font-semibold text-foreground mb-0.5 truncate">{p.title}</h4>
+              <p className="text-[10px] text-muted-foreground line-clamp-2 mb-2 flex-1">{p.description}</p>
+              {p.language && (
+                <span className="self-start px-1.5 py-0.5 text-[9px] font-medium rounded-md bg-white/[0.05] border border-white/10 text-muted-foreground">
+                  {p.language}
                 </span>
-                <Github className="w-3.5 h-3.5" />
-              </div>
-            </div>
-            <h4 className="text-sm font-semibold text-foreground mb-1 truncate">{p.title}</h4>
-            <p className="text-xs text-muted-foreground line-clamp-3 mb-3 flex-1">{p.description}</p>
-            {p.language && (
-              <span className="self-start px-2 py-0.5 text-[10px] font-medium rounded-md bg-white/[0.05] border border-white/10 text-muted-foreground">
-                {p.language}
-              </span>
-            )}
-          </a>
-        ))}
+              )}
+            </a>
+          ))}
+        </div>
       </div>
     </div>
   );
