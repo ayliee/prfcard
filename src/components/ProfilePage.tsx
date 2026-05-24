@@ -183,16 +183,20 @@ export default function ProfilePage() {
 
   // Bento grid section
   const BentoGrid = () => (
-    <div className="grid grid-cols-2 gap-3" style={{ gridAutoRows: "minmax(0, 1fr)" }}>
-      <div className="col-span-1 row-span-1 aspect-square">
-        <WeatherWidget />
+    <div className="space-y-3">
+      <SocialIcons />
+      <div className="grid grid-cols-2 gap-3" style={{ gridAutoRows: "minmax(0, 1fr)" }}>
+        <div className="col-span-1 row-span-1 aspect-square">
+          <WeatherWidget />
+        </div>
+        <div className="col-span-1 row-span-2">
+          <MusicPlayer />
+        </div>
+        <div className="col-span-1 row-span-1">
+          <DiscordActivity />
+        </div>
       </div>
-      <div className="col-span-1 row-span-2">
-        <MusicPlayer />
-      </div>
-      <div className="col-span-1 row-span-1">
-        <DiscordActivity />
-      </div>
+      <FeaturedProjects />
     </div>
   );
 
