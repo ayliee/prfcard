@@ -111,6 +111,16 @@ function TypingBio() {
   );
 }
 
+function TextReveal({ text, className }: { text: string; className?: string }) {
+  return (
+    <span className={`text-reveal ${className ?? ""}`} aria-label={text}>
+      {Array.from(text).map((ch, i) => (
+        <span key={i} style={{ animationDelay: `${i * 30}ms` }}>{ch}</span>
+      ))}
+    </span>
+  );
+}
+
 export default function ProfilePage() {
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
   const [decorationUrl, setDecorationUrl] = useState<string | null>(null);
