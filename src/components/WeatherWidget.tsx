@@ -29,7 +29,7 @@ export default function WeatherWidget() {
   const [weather, setWeather] = useState<WeatherData | null>(null);
 
   useEffect(() => {
-    fetch("https://wttr.in/Tallinn?format=j1")
+    fetch("https://wttr.in/Lahore?format=j1")
       .then((res) => res.json())
       .then((data) => {
         const current = data.current_condition?.[0];
@@ -37,7 +37,7 @@ export default function WeatherWidget() {
           setWeather({
             temp: current.temp_C,
             condition: current.weatherDesc?.[0]?.value || "Unknown",
-            location: "Tallinn",
+            location: "Lahore",
             humidity: current.humidity,
             wind: current.windspeedKmph,
           });
@@ -55,7 +55,7 @@ export default function WeatherWidget() {
         <>
           <div className="flex items-start justify-between relative z-10">
             <div>
-              <p className="text-xs text-muted-foreground">Tallinn</p>
+              <p className="text-xs text-muted-foreground">Lahore</p>
               <p className="text-3xl font-bold text-foreground mt-1">{weather.temp}°C</p>
             </div>
             <IconComponent className="w-8 h-8 text-muted-foreground" />
