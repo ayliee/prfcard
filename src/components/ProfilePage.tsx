@@ -3,6 +3,8 @@ import { Youtube, Search, ExternalLink, Mail, AtSign, Copy, Check } from "lucide
 import WeatherWidget from "./WeatherWidget";
 import MusicPlayer from "./MusicPlayer";
 import DiscordActivity from "./DiscordActivity";
+import SocialIcons from "./SocialIcons";
+import FeaturedProjects from "./FeaturedProjects";
 import { HoverBorderGradient } from "./ui/hover-border-gradient";
 import bannerImg from "@/assets/banner.png";
 import design1 from "@/assets/projects/design-1.png";
@@ -45,7 +47,7 @@ const DISCORD_LINK = "https://discord.gg/aerox";
 const YOUTUBE_LINK = "https://youtube.com/@aeroxdevs";
 const GITHUB_LINK = "https://github.com/ayliee";
 
-const BIO_TEXT = "Developer, Telegram enthusiast & AI Engineer.";
+const BIO_TEXT = "Developer, Designing Enthusiast & AI Engineer.";
 
 const webProjects = [
   { title: "Luckpumpkin", url: "https://github.com/ayliee/Luckpumpkin", description: "LuckPerms for PumpkinMC servers (Java / Bukkit)" },
@@ -181,16 +183,20 @@ export default function ProfilePage() {
 
   // Bento grid section
   const BentoGrid = () => (
-    <div className="grid grid-cols-2 gap-3" style={{ gridAutoRows: "minmax(0, 1fr)" }}>
-      <div className="col-span-1 row-span-1 aspect-square">
-        <WeatherWidget />
+    <div className="space-y-3">
+      <SocialIcons />
+      <div className="grid grid-cols-2 gap-3" style={{ gridAutoRows: "minmax(0, 1fr)" }}>
+        <div className="col-span-1 row-span-1 aspect-square">
+          <WeatherWidget />
+        </div>
+        <div className="col-span-1 row-span-2">
+          <MusicPlayer />
+        </div>
+        <div className="col-span-1 row-span-1">
+          <DiscordActivity />
+        </div>
       </div>
-      <div className="col-span-1 row-span-2">
-        <MusicPlayer />
-      </div>
-      <div className="col-span-1 row-span-1">
-        <DiscordActivity />
-      </div>
+      <FeaturedProjects />
     </div>
   );
 
@@ -246,7 +252,7 @@ export default function ProfilePage() {
 
             {/* Name & Bio */}
             <div className="text-center mt-4">
-              <h1 className="text-2xl sm:text-3xl font-retro-pixel shimmer-text">Sqrilizz</h1>
+              <h1 className="text-2xl sm:text-3xl font-retro-pixel shimmer-text">Ayliee</h1>
               <TypingBio />
             </div>
 
@@ -329,10 +335,6 @@ export default function ProfilePage() {
                     Check out my projects, or get in touch via the Contact tab.
                   </p>
 
-                  {/* Bento Grid - Mobile only */}
-                  <div className="lg:hidden mt-6">
-                    <BentoGrid />
-                  </div>
                 </div>
               )}
 
@@ -539,7 +541,7 @@ export default function ProfilePage() {
                 <div className="text-center space-y-4">
                   <h2 className="text-xl font-bold text-foreground">About Me</h2>
                   <p className="text-muted-foreground text-sm max-w-md mx-auto leading-relaxed">
-                    I'm Sqrilizz — a 14-year-old full-stack developer, Telegram enthusiast & AI engineer based in Tallinn, Estonia. I build Minecraft plugins, CLI tools, and bots, and tinker with AI on the side.
+                    I'm Ayliee — a full-stack developer, designing enthusiast & AI engineer. I build Minecraft plugins, CLI tools, and bots, and tinker with AI on the side.
                   </p>
                   <div className="max-w-md mx-auto">
                     <h3 className="text-sm font-semibold text-foreground mb-3">Skills & Tools</h3>
@@ -560,12 +562,9 @@ export default function ProfilePage() {
             </div>
           </div>
 
-          {/* Bento Grid - Right side on desktop */}
-          {/* Bento Grid - Right side on desktop, vertically centered-ish */}
-          <div className="hidden lg:flex lg:w-80 xl:w-96 lg:sticky lg:top-8 lg:self-start lg:pl-8 order-2 lg:items-center lg:min-h-[80vh]">
-            <div className="w-full">
-              <BentoGrid />
-            </div>
+          {/* Bento Grid - shown on all devices: stacks below on mobile, side panel on desktop */}
+          <div className="w-full lg:w-80 xl:w-96 lg:sticky lg:top-8 lg:self-start lg:pl-8 mt-6 lg:mt-0 order-2">
+            <BentoGrid />
           </div>
         </div>
       </div>
