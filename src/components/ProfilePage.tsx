@@ -341,9 +341,11 @@ export default function ProfilePage() {
               <div className="tab-content-enter">
               {activeTab === "Home" && (
                 <div className="space-y-4">
-                  <h2 className="text-xl font-bold text-foreground text-center lg:text-left">Welcome!</h2>
+                  <h2 className="text-xl font-bold text-foreground text-center lg:text-left">
+                    <TextReveal text="Welcome!" />
+                  </h2>
                   <p className="text-muted-foreground text-sm text-center lg:text-left">
-                    Check out my projects, or get in touch via the Contact tab.
+                    <TextReveal text="Check out my projects, or get in touch via the Contact tab." />
                   </p>
 
                 </div>
