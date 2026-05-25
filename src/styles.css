@@ -273,7 +273,7 @@
     -webkit-background-clip: text;
     color: transparent;
     -webkit-text-fill-color: transparent;
-    animation: shimmer-sweep 2.6s linear infinite;
+    animation: shimmer-sweep 5s linear infinite;
   }
   @keyframes shimmer-sweep {
     0% { background-position: 200% 0; }
