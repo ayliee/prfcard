@@ -1,11 +1,11 @@
 import { useState, useRef, useEffect, useMemo } from "react";
 import { Play, Pause, SkipBack, SkipForward } from "lucide-react";
-import coverImg from "@/assets/moonlight-cover.jpeg";
+import coverImg from "@/assets/moulaga-cover.png";
 
 const SONG = {
-  title: "Feel the way",
-  artist: "S3RL, No Hero & Ella",
-  audioUrl: "/moonlight.mp3",
+  title: "Moulaga",
+  artist: "Heuss L'enfoiré x Jul",
+  audioUrl: "/moulaga.mp3",
 };
 
 // Time-synced lyrics for "Moonlight" by XXXTENTACION (~2:15 total)
