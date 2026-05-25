@@ -5,6 +5,7 @@ import MusicPlayer from "./MusicPlayer";
 import DiscordActivity from "./DiscordActivity";
 import SocialIcons from "./SocialIcons";
 import FeaturedProjects from "./FeaturedProjects";
+import DigitalClock from "./DigitalClock";
 import { HoverBorderGradient } from "./ui/hover-border-gradient";
 import bannerImg from "@/assets/banner.png";
 import design1 from "@/assets/projects/design-1.png";
