@@ -316,6 +316,10 @@ export default function ProfilePage() {
                     <TextReveal text="Check out my projects, or get in touch via the Contact tab." />
                   </p>
 
+                  {/* Mobile-only widgets stacked inside Home tab */}
+                  <div className="lg:hidden pt-4">
+                    <BentoGrid />
+                  </div>
                 </div>
               )}
 
