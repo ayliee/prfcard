@@ -159,10 +159,10 @@ export default function ProfilePage() {
     { label: "About", id: "About" },
   ];
 
-  // Bento grid section
-  const BentoGrid = () => (
+  // Bento grid section. `mobile` controls hiding desktop-only widgets on mobile.
+  const BentoGrid = ({ mobile = false }: { mobile?: boolean }) => (
     <div className="space-y-3">
-      <SocialIcons />
+      {!mobile && <SocialIcons />}
       <div className="grid grid-cols-2 gap-3" style={{ gridAutoRows: "minmax(0, 1fr)" }}>
         <div className="col-span-1 row-span-1 aspect-square">
           <WeatherWidget />
@@ -174,7 +174,8 @@ export default function ProfilePage() {
           <DiscordActivity />
         </div>
       </div>
-      <FeaturedProjects />
+      {!mobile && <FeaturedProjects />}
+      {!mobile && <DigitalClock />}
     </div>
   );
 
