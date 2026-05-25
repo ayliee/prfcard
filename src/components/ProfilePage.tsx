@@ -241,7 +241,7 @@ export default function ProfilePage() {
               <span>•</span>
               <span>6 projects</span>
               <span>•</span>
-              <span>4.5k members</span>
+              <span>5k members</span>
             </div>
 
             {/* CTA Buttons */}
