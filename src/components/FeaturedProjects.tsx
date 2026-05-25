@@ -44,11 +44,22 @@ export default function FeaturedProjects() {
               className="marquee-item shrink-0 w-44 rounded-xl p-2.5 bg-white/[0.02] border border-white/10 hover:bg-white/[0.06] hover:border-white/20 transition-all duration-200 flex flex-col"
             >
               <div className="flex items-start justify-between mb-1.5">
-                <div className="w-7 h-7 rounded-md bg-white/[0.05] border border-white/10 flex items-center justify-center overflow-hidden shrink-0">
+                <div className="w-7 h-7 rounded-md bg-white/[0.08] border border-white/10 flex items-center justify-center overflow-hidden shrink-0">
                   <img
-                    src={`https://www.google.com/s2/favicons?domain=${p.domain}&sz=64`}
+                    src={`https://icons.duckduckgo.com/ip3/${p.domain}.ico`}
                     alt={p.title}
                     className="w-5 h-5 object-contain"
+                    referrerPolicy="no-referrer"
+                    onError={(e) => {
+                      const el = e.currentTarget as HTMLImageElement;
+                      if (!el.dataset.fallback) {
+                        el.dataset.fallback = "1";
+                        el.src = `https://www.google.com/s2/favicons?domain=${p.domain}&sz=128`;
+                      } else if (el.dataset.fallback === "1") {
+                        el.dataset.fallback = "2";
+                        el.src = `https://${p.domain}/favicon.ico`;
+                      }
+                    }}
                   />
                 </div>
               </div>
