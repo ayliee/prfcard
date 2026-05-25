@@ -26,11 +26,6 @@ const webProjects = [
   { title: "Inamusic", url: "https://inamusic.in/", description: "inamusic.in" },
   { title: "Strelix v2", url: "https://strelixv2.vercel.app/", description: "strelixv2.vercel.app" },
   { title: "Ayliee.dev", url: "https://ayliee.dev/", description: "ayliee.dev" },
-  { title: "Luckpumpkin", url: "https://github.com/ayliee/Luckpumpkin", description: "LuckPerms for PumpkinMC servers (Java / Bukkit)" },
-  { title: "Silverpeek", url: "https://github.com/ayliee/Silverpeek", description: "Vanilla+ Minecraft server, 1.20–1.21.11" },
-  { title: "media-cli", url: "https://github.com/ayliee/media-cli", description: "Universal CLI media player (Rust)" },
-  { title: "Sqrilizz-Reports", url: "https://github.com/ayliee/Sqrilizz-Reports", description: "Player reporting via Telegram & Discord" },
-  { title: "AccessPass", url: "https://github.com/ayliee/AccessPass", description: "Auto-advertising plugin for Paper 1.21.4 (Java)" },
 ];
 
 const designProjects = [
@@ -191,7 +186,7 @@ export default function ProfilePage() {
 
 
           {/* Main Profile Content - Left on desktop */}
-          <div className="flex-1 lg:pr-6 lg:border-r lg:border-border/30 max-w-2xl mx-auto lg:mx-0 w-full order-1 overflow-y-auto pr-1">
+          <div className="flex-1 lg:pr-6 lg:border-r lg:border-border/30 max-w-2xl mx-auto lg:mx-0 w-full order-1 overflow-y-auto pr-1 no-scrollbar">
 
             {/* Banner - 17:6 aspect ratio (e.g. 680x240), subtle white border */}
             <div className="w-full overflow-hidden rounded-xl border border-white/15 aspect-[17/6]">
@@ -246,7 +241,7 @@ export default function ProfilePage() {
               <span>•</span>
               <span>6 projects</span>
               <span>•</span>
-              <span>4.5k members</span>
+              <span>5k members</span>
             </div>
 
             {/* CTA Buttons */}
@@ -321,6 +316,10 @@ export default function ProfilePage() {
                     <TextReveal text="Check out my projects, or get in touch via the Contact tab." />
                   </p>
 
+                  {/* Mobile-only widgets stacked inside Home tab */}
+                  <div className="lg:hidden pt-4">
+                    <BentoGrid />
+                  </div>
                 </div>
               )}
 
@@ -502,7 +501,7 @@ export default function ProfilePage() {
           </div>
 
           {/* Bento Grid - side panel on desktop, stacks below on mobile */}
-          <div className="w-full lg:w-80 xl:w-96 lg:pl-6 mt-4 lg:mt-0 order-2 overflow-y-auto pr-1">
+          <div className="hidden lg:block lg:w-80 xl:w-96 lg:pl-6 mt-4 lg:mt-0 order-2 overflow-y-auto pr-1 no-scrollbar">
             <BentoGrid />
           </div>
         </div>
