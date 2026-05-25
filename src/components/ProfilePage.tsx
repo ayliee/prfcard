@@ -26,11 +26,6 @@ const webProjects = [
   { title: "Inamusic", url: "https://inamusic.in/", description: "inamusic.in" },
   { title: "Strelix v2", url: "https://strelixv2.vercel.app/", description: "strelixv2.vercel.app" },
   { title: "Ayliee.dev", url: "https://ayliee.dev/", description: "ayliee.dev" },
-  { title: "Luckpumpkin", url: "https://github.com/ayliee/Luckpumpkin", description: "LuckPerms for PumpkinMC servers (Java / Bukkit)" },
-  { title: "Silverpeek", url: "https://github.com/ayliee/Silverpeek", description: "Vanilla+ Minecraft server, 1.20–1.21.11" },
-  { title: "media-cli", url: "https://github.com/ayliee/media-cli", description: "Universal CLI media player (Rust)" },
-  { title: "Sqrilizz-Reports", url: "https://github.com/ayliee/Sqrilizz-Reports", description: "Player reporting via Telegram & Discord" },
-  { title: "AccessPass", url: "https://github.com/ayliee/AccessPass", description: "Auto-advertising plugin for Paper 1.21.4 (Java)" },
 ];
 
 const designProjects = [
