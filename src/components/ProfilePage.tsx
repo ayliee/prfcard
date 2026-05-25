@@ -5,6 +5,7 @@ import MusicPlayer from "./MusicPlayer";
 import DiscordActivity from "./DiscordActivity";
 import SocialIcons from "./SocialIcons";
 import FeaturedProjects from "./FeaturedProjects";
+import DigitalClock from "./DigitalClock";
 import { HoverBorderGradient } from "./ui/hover-border-gradient";
 import bannerImg from "@/assets/banner.png";
 import design1 from "@/assets/projects/design-1.png";
@@ -159,10 +160,10 @@ export default function ProfilePage() {
     { label: "About", id: "About" },
   ];
 
-  // Bento grid section
-  const BentoGrid = () => (
+  // Bento grid section. `mobile` controls hiding desktop-only widgets on mobile.
+  const BentoGrid = ({ mobile = false }: { mobile?: boolean }) => (
     <div className="space-y-3">
-      <SocialIcons />
+      {!mobile && <SocialIcons />}
       <div className="grid grid-cols-2 gap-3" style={{ gridAutoRows: "minmax(0, 1fr)" }}>
         <div className="col-span-1 row-span-1 aspect-square">
           <WeatherWidget />
@@ -174,7 +175,8 @@ export default function ProfilePage() {
           <DiscordActivity />
         </div>
       </div>
-      <FeaturedProjects />
+      {!mobile && <FeaturedProjects />}
+      {!mobile && <DigitalClock />}
     </div>
   );
 
@@ -239,7 +241,7 @@ export default function ProfilePage() {
             <div className="flex items-center justify-center gap-2 mt-3 text-sm text-muted-foreground">
               <span>3k Subscribers</span>
               <span>•</span>
-              <span>6 projects</span>
+              <span>9 projects</span>
               <span>•</span>
               <span>5k members</span>
             </div>
@@ -309,16 +311,18 @@ export default function ProfilePage() {
               <div className="tab-content-enter">
               {activeTab === "Home" && (
                 <div className="space-y-4">
-                  <h2 className="text-xl font-bold text-foreground text-center lg:text-left">
-                    <TextReveal text="Welcome!" />
-                  </h2>
-                  <p className="text-muted-foreground text-sm text-center lg:text-left">
-                    <TextReveal text="Check out my projects, or get in touch via the Contact tab." />
-                  </p>
+                  <div className="flex flex-col items-center justify-center text-center min-h-[40vh] lg:min-h-[30vh]">
+                    <h2 className="text-2xl font-bold text-foreground">
+                      <TextReveal text="Welcome!" />
+                    </h2>
+                    <p className="text-muted-foreground text-sm mt-2 max-w-md">
+                      <TextReveal text="Check out my projects, or get in touch via the Contact tab." />
+                    </p>
+                  </div>
 
                   {/* Mobile-only widgets stacked inside Home tab */}
                   <div className="lg:hidden pt-4">
-                    <BentoGrid />
+                    <BentoGrid mobile />
                   </div>
                 </div>
               )}
