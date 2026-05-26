@@ -123,14 +123,8 @@ export default function MusicPlayer() {
       <div className="mb-2">
         <h4 className="text-sm font-semibold text-foreground truncate">{SONG.title}</h4>
         <p className="text-xs text-muted-foreground truncate">{SONG.artist}</p>
-        <div className="h-4 mt-1 overflow-hidden">
-          {currentLyric && (
-            <p key={currentLyric} className="lyric-line text-[10px] text-foreground/70 truncate italic">
-              {currentLyric}
-            </p>
-          )}
-        </div>
       </div>
+
       <div className="mb-1">
         <div className="w-full h-1 bg-muted rounded-full overflow-hidden cursor-pointer" onClick={handleSeek}>
           <div className="h-full bg-foreground rounded-full transition-all duration-150" style={{ width: `${progress}%` }} />
