@@ -50,8 +50,9 @@ export default function DigitalClock() {
         className="text-center text-[11px] text-muted-foreground mt-1"
         suppressHydrationWarning
       >
-        {dateStr || "\u00A0"}
+        {dateStr}
       </p>
+
       <p className="text-center text-[10px] text-muted-foreground/70 mt-3 pt-2 border-t border-white/5">
         © {new Date().getFullYear()} Ayle. All rights reserved.
       </p>
