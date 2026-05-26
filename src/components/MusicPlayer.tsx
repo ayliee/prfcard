@@ -106,15 +106,7 @@ export default function MusicPlayer() {
     audioRef.current.currentTime = ratio * duration;
   };
 
-  const currentLyric = useMemo(() => {
-    if (!isPlaying) return "";
-    let line = "";
-    for (const l of LYRICS) {
-      if (currentTime >= l.time) line = l.text;
-      else break;
-    }
-    return line;
-  }, [currentTime, isPlaying]);
+
 
   return (
     <div className="h-full liquid-glass rounded-2xl p-4 flex flex-col justify-between overflow-hidden">
