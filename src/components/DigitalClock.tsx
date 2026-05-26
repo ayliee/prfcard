@@ -56,16 +56,10 @@ export default function DigitalClock() {
           style={{ animation: "clock-pulse 1.6s ease-in-out infinite" }}
         />
       </div>
-      <div className="flex items-baseline justify-center gap-1 font-retro-pixel text-3xl text-foreground shimmer-text">
-        <Digit value={hh[0]} />
-        <Digit value={hh[1]} />
-        <span className="opacity-60">:</span>
-        <Digit value={mm[0]} />
-        <Digit value={mm[1]} />
-        <span className="opacity-60">:</span>
-        <Digit value={ss[0]} />
-        <Digit value={ss[1]} />
+      <div className="text-center font-retro-pixel text-3xl tabular-nums tracking-wider shimmer-text">
+        {hh}:{mm}:{ss}
       </div>
+
       <p className="text-center text-[11px] text-muted-foreground mt-1">{dateStr}</p>
     </div>
   );
