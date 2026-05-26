@@ -7,7 +7,7 @@ function getUtc5Time() {
 }
 
 export default function DigitalClock() {
-  const [time, setTime] = useState<Date | null>(null);
+  const [time, setTime] = useState(() => getUtc5Time());
 
   useEffect(() => {
     setTime(getUtc5Time());
@@ -15,12 +15,15 @@ export default function DigitalClock() {
     return () => clearInterval(id);
   }, []);
 
-  const hh = time ? String(time.getHours()).padStart(2, "0") : "--";
-  const mm = time ? String(time.getMinutes()).padStart(2, "0") : "--";
-  const ss = time ? String(time.getSeconds()).padStart(2, "0") : "--";
-  const dateStr = time
-    ? time.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })
-    : "";
+  const hh = String(time.getHours()).padStart(2, "0");
+  const mm = String(time.getMinutes()).padStart(2, "0");
+  const ss = String(time.getSeconds()).padStart(2, "0");
+  const dateStr = time.toLocaleDateString("en-US", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+  });
+
 
   return (
     <div className="liquid-glass rounded-2xl p-4 relative overflow-hidden">
