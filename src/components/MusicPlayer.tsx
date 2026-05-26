@@ -9,39 +9,8 @@ const SONG = {
   audioUrl: "/moulaga.mp3",
 };
 
-// Time-synced lyrics for "Moonlight" by XXXTENTACION (~2:15 total)
-const LYRICS: { time: number; text: string }[] = [
-  { time: 0.0, text: "" },
-  { time: 8.5, text: "Spotlight, uh, moonlight, uh" },
-  { time: 12.0, text: "Why you trippin'? Get your mood right" },
-  { time: 15.5, text: "Spotlight, moonlight" },
-  { time: 19.0, text: "Why you trippin'? Get your mood right, ayy" },
-  { time: 23.0, text: "Catch me ridin' 'round with my woes" },
-  { time: 26.5, text: "She gon' give me brain up in the 4-4" },
-  { time: 30.0, text: "Knew the bitch was a hoe, ayy" },
-  { time: 33.5, text: "Knew the bitch was a hoe, oh-oh, ayy" },
-  { time: 37.0, text: "Spotlight, uh, moonlight, uh" },
-  { time: 40.5, text: "Why you trippin'? Get your mood right" },
-  { time: 44.0, text: "Spotlight, moonlight" },
-  { time: 47.5, text: "Why you trippin'? Get your mood right, ayy" },
-  { time: 51.5, text: "Catch me ridin' 'round with my woes" },
-  { time: 55.0, text: "She gon' give me brain up in the 4-4" },
-  { time: 58.5, text: "Knew the bitch was a hoe, ayy" },
-  { time: 62.0, text: "Knew the bitch was a hoe, oh-oh, ayy" },
-  { time: 65.5, text: "Spotlight, uh, moonlight, uh" },
-  { time: 69.0, text: "Why you trippin'? Get your mood right" },
-  { time: 72.5, text: "Spotlight, moonlight" },
-  { time: 76.0, text: "Why you trippin'? Get your mood right, ayy" },
-  { time: 80.0, text: "Catch me ridin' 'round with my woes" },
-  { time: 83.5, text: "She gon' give me brain up in the 4-4" },
-  { time: 87.0, text: "Knew the bitch was a hoe, ayy" },
-  { time: 90.5, text: "Knew the bitch was a hoe, oh-oh, ayy" },
-  { time: 94.0, text: "Spotlight, uh, moonlight, uh" },
-  { time: 97.5, text: "Why you trippin'? Get your mood right" },
-  { time: 101.0, text: "Spotlight, moonlight" },
-  { time: 104.5, text: "Why you trippin'? Get your mood right, ayy" },
-  { time: 110.0, text: "" },
-];
+
+
 
 export default function MusicPlayer() {
   const [isPlaying, setIsPlaying] = useState(false);
