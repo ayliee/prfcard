@@ -1,13 +1,14 @@
 import { useState, useRef, useEffect } from "react";
 import { Play, Pause, SkipBack, SkipForward } from "lucide-react";
 
-import coverImg from "@/assets/moulaga-cover.png";
+import coverImg from "@/assets/heartburn-cover.png";
 
 const SONG = {
-  title: "Moulaga",
-  artist: "Heuss L'enfoiré x Jul",
-  audioUrl: "/moulaga.mp3",
+  title: "Heartburn (8D Audio)",
+  artist: "Tenseoh",
+  audioUrl: "/heartburn.mp3",
 };
+
 
 
 
