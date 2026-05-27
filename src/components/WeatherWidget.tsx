@@ -25,26 +25,38 @@ const weatherIcons: Record<string, typeof Sun> = {
   Thunderstorm: CloudLightning,
 };
 
-export default function WeatherWidget() {
-  const [weather, setWeather] = useState<WeatherData | null>(null);
-
-  useEffect(() => {
-    fetch("https://wttr.in/Lahore?format=j1")
-      .then((res) => res.json())
-      .then((data) => {
-        const current = data.current_condition?.[0];
-        if (current) {
-          setWeather({
+// Kick off the fetch at module load so it's already in flight before mount.
+const weatherPromise: Promise<WeatherData | null> =
+  typeof window === "undefined"
+    ? Promise.resolve(null)
+    : fetch("https://wttr.in/Lahore?format=j1")
+        .then((res) => res.json())
+        .then((data) => {
+          const current = data.current_condition?.[0];
+          if (!current) return null;
+          return {
             temp: current.temp_C,
             condition: current.weatherDesc?.[0]?.value || "Unknown",
             location: "Lahore",
             humidity: current.humidity,
             wind: current.windspeedKmph,
-          });
-        }
-      })
-      .catch(() => {});
+          } as WeatherData;
+        })
+        .catch(() => null);
+
+export default function WeatherWidget() {
+  const [weather, setWeather] = useState<WeatherData | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    weatherPromise.then((w) => {
+      if (!cancelled && w) setWeather(w);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
+
 
   const IconComponent = weather ? weatherIcons[weather.condition] || Cloud : Cloud;
 
