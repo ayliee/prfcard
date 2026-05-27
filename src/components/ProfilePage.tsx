@@ -22,6 +22,15 @@ const GITHUB_LINK = "https://github.com/ayliee";
 
 const BIO_TEXT = "Developer, Designing Enthusiast & AI Engineer.";
 
+// Preload Lanyard profile data at module load for instant render
+const lanyardPromise: Promise<any> =
+  typeof window === "undefined"
+    ? Promise.resolve(null)
+    : fetch(`https://api.lanyard.rest/v1/users/${DISCORD_USER_ID}`)
+        .then((res) => res.json())
+        .catch(() => null);
+
+
 const webProjects = [
   { title: "Evadex", url: "https://evadexayliee.vercel.app", description: "evadexayliee.vercel.app" },
   { title: "Inamusic", url: "https://inamusic.in/", description: "inamusic.in" },
@@ -111,25 +120,26 @@ export default function ProfilePage() {
   };
 
   useEffect(() => {
-    fetch(`https://api.lanyard.rest/v1/users/${DISCORD_USER_ID}`)
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.success && data.data) {
-          const user = data.data.discord_user;
-          const avatar = user.avatar;
-          if (avatar) {
-            const ext = avatar.startsWith("a_") ? "gif" : "png";
-            setAvatarUrl(`https://cdn.discordapp.com/avatars/${DISCORD_USER_ID}/${avatar}.${ext}?size=256`);
-          }
-          if (user.avatar_decoration_data?.asset) {
-            const asset = user.avatar_decoration_data.asset;
-            setDecorationUrl(`https://cdn.discordapp.com/avatar-decoration-presets/${asset}.png?size=256&passthrough=true`);
-          }
-          setDiscordStatus(data.data.discord_status || "offline");
-        }
-      })
-      .catch(() => {});
+    let cancelled = false;
+    lanyardPromise.then((data) => {
+      if (cancelled || !data?.success || !data.data) return;
+      const user = data.data.discord_user;
+      const avatar = user.avatar;
+      if (avatar) {
+        const ext = avatar.startsWith("a_") ? "gif" : "png";
+        setAvatarUrl(`https://cdn.discordapp.com/avatars/${DISCORD_USER_ID}/${avatar}.${ext}?size=256`);
+      }
+      if (user.avatar_decoration_data?.asset) {
+        const asset = user.avatar_decoration_data.asset;
+        setDecorationUrl(`https://cdn.discordapp.com/avatar-decoration-presets/${asset}.png?size=256&passthrough=true`);
+      }
+      setDiscordStatus(data.data.discord_status || "offline");
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
+
 
   const filteredWebProjects = useMemo(() => {
     if (!searchQuery) return webProjects;
