@@ -329,13 +329,9 @@ export default function ProfilePage() {
                       <TextReveal text="Check out my projects, or get in touch via the Contact tab." />
                     </p>
                   </div>
-
-                  {/* Mobile-only widgets stacked inside Home tab */}
-                  <div className="lg:hidden mt-4">
-                    <BentoGrid mobile />
-                  </div>
                 </div>
               )}
+
 
 
               {activeTab === "Projects" && (
