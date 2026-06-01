@@ -4,14 +4,21 @@ import { Play, Pause, SkipBack, SkipForward } from "lucide-react";
 import coverImg from "@/assets/heartburn-cover.png";
 
 const SONG = {
-  title: "Heartburn (8D Audio)",
+  title: "Heartburn",
   artist: "Tenseoh",
   audioUrl: "/heartburn.mp3",
 };
 
-
-
-
+// Module-level singleton audio so playback survives component unmounts (e.g. tab switches on mobile)
+let sharedAudio: HTMLAudioElement | null = null;
+function getSharedAudio(): HTMLAudioElement | null {
+  if (typeof window === "undefined") return null;
+  if (!sharedAudio) {
+    sharedAudio = new Audio(SONG.audioUrl);
+    sharedAudio.preload = "metadata";
+  }
+  return sharedAudio;
+}
 
 export default function MusicPlayer() {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -21,8 +28,15 @@ export default function MusicPlayer() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    const audio = new Audio(SONG.audioUrl);
+    const audio = getSharedAudio();
+    if (!audio) return;
     audioRef.current = audio;
+
+    // Sync initial state from shared audio
+    if (!Number.isNaN(audio.duration)) setDuration(audio.duration || 0);
+    setCurrentTime(audio.currentTime);
+    setIsPlaying(!audio.paused);
+    if (audio.duration) setProgress((audio.currentTime / audio.duration) * 100);
 
     const onMeta = () => setDuration(audio.duration);
     const onTime = () => {
@@ -44,8 +58,12 @@ export default function MusicPlayer() {
     audio.addEventListener("pause", onPause);
 
     return () => {
-      audio.pause();
-      audio.src = "";
+      // Only detach listeners — DO NOT pause/clear audio so it keeps playing across unmounts
+      audio.removeEventListener("loadedmetadata", onMeta);
+      audio.removeEventListener("timeupdate", onTime);
+      audio.removeEventListener("ended", onEnd);
+      audio.removeEventListener("play", onPlay);
+      audio.removeEventListener("pause", onPause);
     };
   }, []);
 
@@ -53,11 +71,8 @@ export default function MusicPlayer() {
     const audio = audioRef.current;
     if (!audio) return;
     try {
-      if (audio.paused) {
-        await audio.play();
-      } else {
-        audio.pause();
-      }
+      if (audio.paused) await audio.play();
+      else audio.pause();
     } catch {
       // ignore play() interruption errors
     }
@@ -75,8 +90,6 @@ export default function MusicPlayer() {
     const ratio = (e.clientX - rect.left) / rect.width;
     audioRef.current.currentTime = ratio * duration;
   };
-
-
 
   return (
     <div className="h-full liquid-glass rounded-2xl p-4 flex flex-col justify-between overflow-hidden">

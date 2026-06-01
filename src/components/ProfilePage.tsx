@@ -329,13 +329,9 @@ export default function ProfilePage() {
                       <TextReveal text="Check out my projects, or get in touch via the Contact tab." />
                     </p>
                   </div>
-
-                  {/* Mobile-only widgets stacked inside Home tab */}
-                  <div className="lg:hidden mt-4">
-                    <BentoGrid mobile />
-                  </div>
                 </div>
               )}
+
 
 
               {activeTab === "Projects" && (
@@ -513,7 +509,13 @@ export default function ProfilePage() {
               )}
               </div>
             </div>
+
+            {/* Mobile-only widgets — kept mounted across tab switches so animations and audio persist */}
+            <div className={`lg:hidden mt-4 ${activeTab === "Home" ? "" : "hidden"}`}>
+              <BentoGrid mobile />
+            </div>
           </div>
+
 
           {/* Bento Grid - side panel on desktop, stacks below on mobile */}
           <div className="hidden lg:block lg:w-80 xl:w-96 lg:pl-6 mt-4 lg:mt-0 order-2 overflow-y-auto pr-1 no-scrollbar">
