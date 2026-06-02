@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { memo, useState, useEffect, useMemo } from "react";
 import { Youtube, Search, ExternalLink, Mail, AtSign, Copy, Check } from "lucide-react";
 import WeatherWidget from "./WeatherWidget";
 import MusicPlayer from "./MusicPlayer";
@@ -98,7 +98,61 @@ function TextReveal({ text, className }: { text: string; className?: string }) {
   );
 }
 
+const LiveWidgets = memo(function LiveWidgets() {
+  return (
+    <aside className="order-2 lg:order-none lg:h-full overflow-visible lg:overflow-y-auto pr-0 lg:pr-1 no-scrollbar">
+      <div className="space-y-3">
+        <div className="hidden lg:block">
+          <SocialIcons />
+        </div>
+        <div className="grid grid-cols-2 gap-3" style={{ gridAutoRows: "minmax(0, 1fr)" }}>
+          <div className="col-span-1 row-span-1 aspect-square">
+            <WeatherWidget />
+          </div>
+          <div className="col-span-1 row-span-2">
+            <MusicPlayer />
+          </div>
+          <div className="col-span-1 row-span-1">
+            <DiscordActivity />
+          </div>
+        </div>
+        <FeaturedProjects />
+        <DigitalClock />
+      </div>
+    </aside>
+  );
+});
+
 export default function ProfilePage() {
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+
+  return (
+    <div className="min-h-screen lg:h-screen overflow-y-auto lg:overflow-hidden bento-bg">
+      <div className="relative max-w-6xl mx-auto px-4 py-4 min-h-screen lg:h-full">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_24rem] gap-4 min-h-[calc(100vh-2rem)] lg:h-full">
+          <ProfileCard onSelectImage={setSelectedImage} />
+          <LiveWidgets />
+        </div>
+      </div>
+
+      {selectedImage && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-background/90 backdrop-blur-sm p-4"
+          onClick={() => setSelectedImage(null)}
+        >
+          <img
+            src={selectedImage}
+            alt="Design preview"
+            className="max-w-full max-h-[90vh] rounded-xl object-contain"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ProfileCard({ onSelectImage }: { onSelectImage: (image: string) => void }) {
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
   const [decorationUrl, setDecorationUrl] = useState<string | null>(null);
   const [discordStatus, setDiscordStatus] = useState<string>("offline");
@@ -107,7 +161,6 @@ export default function ProfilePage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [showSearch, setShowSearch] = useState(false);
   const [searchClosing, setSearchClosing] = useState(false);
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState(false);
 
   const closeSearch = () => {
