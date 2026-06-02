@@ -6,7 +6,6 @@ import DiscordActivity from "./DiscordActivity";
 import SocialIcons from "./SocialIcons";
 import FeaturedProjects from "./FeaturedProjects";
 import DigitalClock from "./DigitalClock";
-import { HoverBorderGradient } from "./ui/hover-border-gradient";
 import bannerImg from "@/assets/banner.png";
 import design1 from "@/assets/projects/design-1.png";
 import design2 from "@/assets/projects/design-2.png";
@@ -223,35 +222,9 @@ function ProfileCard({ onSelectImage }: { onSelectImage: (image: string) => void
     { label: "About", id: "About" },
   ];
 
-  // Bento grid section. `mobile` controls hiding desktop-only widgets on mobile.
-  const BentoGrid = ({ mobile = false }: { mobile?: boolean }) => (
-    <div className="space-y-3">
-      {!mobile && <SocialIcons />}
-      <div className="grid grid-cols-2 gap-3" style={{ gridAutoRows: "minmax(0, 1fr)" }}>
-        <div className="col-span-1 row-span-1 aspect-square">
-          <WeatherWidget />
-        </div>
-        <div className="col-span-1 row-span-2">
-          <MusicPlayer />
-        </div>
-        <div className="col-span-1 row-span-1">
-          <DiscordActivity />
-        </div>
-      </div>
-      {!mobile && <FeaturedProjects />}
-      {!mobile && <DigitalClock />}
-    </div>
-  );
-
   return (
-    <div className="h-screen overflow-hidden bento-bg">
-      {/* Layout */}
-      <div className="relative max-w-6xl mx-auto px-4 py-4 h-full">
-        <div className="flex flex-col lg:flex-row lg:gap-0 liquid-glass-strong rounded-2xl p-4 md:p-5 lg:p-6 h-full overflow-hidden">
-
-
-          {/* Main Profile Content - Left on desktop */}
-          <div className="flex-1 lg:pr-6 lg:border-r lg:border-border/30 max-w-2xl mx-auto lg:mx-0 w-full order-1 overflow-y-auto pr-1 no-scrollbar">
+    <section className="liquid-glass-strong rounded-2xl p-4 md:p-5 lg:p-6 h-full overflow-hidden order-1">
+      <div className="h-full max-w-2xl mx-auto w-full overflow-y-auto pr-1 no-scrollbar">
 
             {/* Banner - 17:6 aspect ratio (e.g. 680x240), subtle white border */}
             <div className="w-full overflow-hidden rounded-xl border border-white/15 aspect-[17/6]">
