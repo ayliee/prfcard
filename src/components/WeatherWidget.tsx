@@ -1,24 +1,25 @@
 import { useState, useEffect } from "react";
 import { Cloud, Sun, CloudRain, CloudSnow, CloudLightning, Droplets, Wind } from "lucide-react";
-
-interface WeatherData {
-  temp: string;
-  condition: string;
-  location: string;
-  humidity: string;
-  wind: string;
-}
+import { getLahoreWeather, type WeatherPayload } from "@/lib/weather.functions";
 
 const weatherIcons: Record<string, typeof Sun> = {
   Clear: Sun,
   Sunny: Sun,
+  Clouds: Cloud,
   "Partly cloudy": Cloud,
   Cloudy: Cloud,
   Overcast: Cloud,
   Haze: Cloud,
   Mist: Cloud,
   Fog: Cloud,
+  Smoke: Cloud,
+  Dust: Cloud,
+  Sand: Cloud,
+  Ash: Cloud,
+  Squall: Wind,
+  Tornado: Wind,
   Rain: CloudRain,
+  Drizzle: CloudRain,
   "Light rain": CloudRain,
   "Heavy rain": CloudRain,
   Snow: CloudSnow,
@@ -26,37 +27,32 @@ const weatherIcons: Record<string, typeof Sun> = {
 };
 
 // Kick off the fetch at module load so it's already in flight before mount.
-const weatherPromise: Promise<WeatherData | null> =
+const weatherPromise: Promise<WeatherPayload | null> =
   typeof window === "undefined"
     ? Promise.resolve(null)
-    : fetch("https://wttr.in/Lahore?format=j1")
-        .then((res) => res.json())
-        .then((data) => {
-          const current = data.current_condition?.[0];
-          if (!current) return null;
-          return {
-            temp: current.temp_C,
-            condition: current.weatherDesc?.[0]?.value || "Unknown",
-            location: "Lahore",
-            humidity: current.humidity,
-            wind: current.windspeedKmph,
-          } as WeatherData;
-        })
-        .catch(() => null);
+    : getLahoreWeather().catch(() => null);
 
 export default function WeatherWidget() {
-  const [weather, setWeather] = useState<WeatherData | null>(null);
+  const [weather, setWeather] = useState<WeatherPayload | null>(null);
 
   useEffect(() => {
     let cancelled = false;
     weatherPromise.then((w) => {
       if (!cancelled && w) setWeather(w);
     });
+    // Refresh every 10 minutes
+    const interval = setInterval(() => {
+      getLahoreWeather()
+        .then((w) => {
+          if (!cancelled && w) setWeather(w);
+        })
+        .catch(() => {});
+    }, 10 * 60 * 1000);
     return () => {
       cancelled = true;
+      clearInterval(interval);
     };
   }, []);
-
 
   const IconComponent = weather ? weatherIcons[weather.condition] || Cloud : Cloud;
 
