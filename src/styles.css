@@ -300,6 +300,17 @@
       0 0 0 0.5px rgba(255, 255, 255, 0.06);
   }
 
+  .profile-card-shell {
+    contain: paint style;
+  }
+
+  .live-widgets-shell {
+    isolation: isolate;
+    contain: layout paint style;
+    transform: translate3d(0, 0, 0);
+    will-change: transform;
+  }
+
   /* Marquee — isolated on its own compositor layer so other repaints
      (tab switches, text-reveal char animations) don't stutter it */
   .marquee {
