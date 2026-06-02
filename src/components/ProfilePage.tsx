@@ -449,7 +449,7 @@ function ProfileCard({ onSelectImage }: { onSelectImage: (image: string) => void
                         filteredDesignProjects.map((project) => (
                           <button
                             key={project.title}
-                            onClick={() => setSelectedImage(project.image)}
+                            onClick={() => onSelectImage(project.image)}
                             className="rounded-xl overflow-hidden liquid-glass group"
                           >
                             <img
@@ -536,34 +536,7 @@ function ProfileCard({ onSelectImage }: { onSelectImage: (image: string) => void
               </div>
             </div>
 
-            {/* Mobile-only widgets — kept mounted across tab switches so animations and audio persist */}
-            <div className={`lg:hidden mt-4 ${activeTab === "Home" ? "" : "hidden"}`}>
-              <BentoGrid mobile />
-            </div>
-          </div>
-
-
-          {/* Bento Grid - side panel on desktop, stacks below on mobile */}
-          <div className="hidden lg:block lg:w-80 xl:w-96 lg:pl-6 mt-4 lg:mt-0 order-2 overflow-y-auto pr-1 no-scrollbar">
-            <BentoGrid />
-          </div>
-        </div>
       </div>
-
-      {/* Image Lightbox */}
-      {selectedImage && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-background/90 backdrop-blur-sm p-4"
-          onClick={() => setSelectedImage(null)}
-        >
-          <img
-            src={selectedImage}
-            alt="Design preview"
-            className="max-w-full max-h-[90vh] rounded-xl object-contain"
-            onClick={(e) => e.stopPropagation()}
-          />
-        </div>
-      )}
-    </div>
+    </section>
   );
 }
