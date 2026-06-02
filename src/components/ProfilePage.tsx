@@ -99,7 +99,7 @@ function TextReveal({ text, className }: { text: string; className?: string }) {
 
 const LiveWidgets = memo(function LiveWidgets() {
   return (
-    <aside className="live-widgets-shell order-2 lg:order-none lg:h-full overflow-visible lg:overflow-y-auto pr-0 lg:pr-1 no-scrollbar">
+    <aside className="live-widgets-shell order-2 lg:h-full overflow-visible lg:overflow-y-auto pr-0 lg:pr-1 no-scrollbar">
       <div className="space-y-3">
         <div className="hidden lg:block">
           <SocialIcons />
