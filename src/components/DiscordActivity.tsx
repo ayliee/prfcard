@@ -124,7 +124,7 @@ export default function DiscordActivity() {
   const hasActivity = spotify || activity;
 
   return (
-    <div className="h-full liquid-glass rounded-2xl p-4 flex flex-col overflow-hidden relative">
+    <div className="h-full liquid-glass rounded-2xl p-4 flex flex-col overflow-hidden relative gpu-layer">
       <div className="flex items-center gap-1.5 mb-2">
         <DiscordIcon className="w-4 h-4 text-muted-foreground" />
         <span className="text-[10px] text-muted-foreground font-medium uppercase tracking-wider">

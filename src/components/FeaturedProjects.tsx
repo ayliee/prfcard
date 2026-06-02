@@ -31,10 +31,11 @@ export default function FeaturedProjects() {
   const loop = [...featured, ...featured, ...featured];
 
   return (
-    <div className="liquid-glass rounded-2xl p-3 sm:p-4">
+    <div className="liquid-glass rounded-2xl p-3 sm:p-4 gpu-layer">
       <h3 className="text-xs sm:text-sm font-semibold text-foreground mb-2">Featured Projects</h3>
       <div className="marquee group overflow-hidden">
         <div className="marquee-track flex gap-3 w-max">
+
           {loop.map((p, i) => (
             <a
               key={`${p.title}-${i}`}
