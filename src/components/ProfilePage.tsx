@@ -200,11 +200,12 @@ export default function ProfilePage() {
     <div className="h-screen overflow-hidden bento-bg">
       {/* Layout */}
       <div className="relative max-w-6xl mx-auto px-4 py-4 h-full">
-        <div className="flex flex-col lg:flex-row lg:gap-0 liquid-glass-strong rounded-2xl p-4 md:p-5 lg:p-6 h-full overflow-hidden">
+        <div className="flex flex-col lg:flex-row lg:gap-0 rounded-2xl h-full overflow-hidden">
 
 
           {/* Main Profile Content - Left on desktop */}
-          <div className="flex-1 lg:pr-6 lg:border-r lg:border-border/30 max-w-2xl mx-auto lg:mx-0 w-full order-1 overflow-y-auto pr-1 no-scrollbar">
+          <div className="flex-1 max-w-2xl mx-auto lg:mx-0 w-full order-1 overflow-y-auto no-scrollbar liquid-glass-strong rounded-2xl lg:rounded-r-none lg:border-r-0 p-4 md:p-5 lg:p-6">
+
 
             {/* Banner - 17:6 aspect ratio (e.g. 680x240), subtle white border */}
             <div className="w-full overflow-hidden rounded-xl border border-white/15 aspect-[17/6]">
@@ -524,9 +525,10 @@ export default function ProfilePage() {
 
 
           {/* Bento Grid - side panel on desktop, stacks below on mobile */}
-          <div className="hidden lg:block lg:w-80 xl:w-96 lg:pl-6 mt-4 lg:mt-0 order-2 overflow-y-auto pr-1 no-scrollbar">
+          <div className="hidden lg:block lg:w-80 xl:w-96 order-2 overflow-y-auto no-scrollbar liquid-glass-strong rounded-r-2xl rounded-l-none border-l-0 p-4 md:p-5 lg:p-6">
             <BentoGrid />
           </div>
+
         </div>
       </div>
 
