@@ -88,6 +88,29 @@ function TypingBio() {
   );
 }
 
+// Hoisted outside ProfilePage so it keeps a stable component identity across
+// parent re-renders (e.g. tab switches). If defined inline inside ProfilePage,
+// React would unmount/remount it on every render, resetting marquee animations,
+// the Discord websocket, audio listeners, etc.
+const BentoGrid = ({ mobile = false }: { mobile?: boolean }) => (
+  <div className="space-y-3">
+    {!mobile && <SocialIcons />}
+    <div className="grid grid-cols-2 gap-3" style={{ gridAutoRows: "minmax(0, 1fr)" }}>
+      <div className="col-span-1 row-span-1 aspect-square">
+        <WeatherWidget />
+      </div>
+      <div className="col-span-1 row-span-2">
+        <MusicPlayer />
+      </div>
+      <div className="col-span-1 row-span-1">
+        <DiscordActivity />
+      </div>
+    </div>
+    {!mobile && <FeaturedProjects />}
+    {!mobile && <DigitalClock />}
+  </div>
+);
+
 function TextReveal({ text, className }: { text: string; className?: string }) {
   return (
     <span className={`text-reveal ${className ?? ""}`} aria-label={text}>
