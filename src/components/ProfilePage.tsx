@@ -225,7 +225,7 @@ function ProfileCard({ onSelectImage }: { onSelectImage: (image: string) => void
   ];
 
   return (
-    <section className="profile-card-shell liquid-glass-strong rounded-2xl p-4 md:p-5 lg:p-6 h-full overflow-hidden order-1">
+    <section className="profile-card-shell rounded-xl p-3 md:p-4 lg:p-5 h-full overflow-hidden order-1">
       <div className="h-full max-w-2xl mx-auto w-full overflow-y-auto pr-1 no-scrollbar">
 
             {/* Banner - 17:6 aspect ratio (e.g. 680x240), subtle white border */}
