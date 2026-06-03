@@ -525,9 +525,10 @@ export default function ProfilePage() {
 
 
           {/* Bento Grid - side panel on desktop, stacks below on mobile */}
-          <div className="hidden lg:block lg:w-80 xl:w-96 lg:pl-6 mt-4 lg:mt-0 order-2 overflow-y-auto pr-1 no-scrollbar">
+          <div className="hidden lg:block lg:w-80 xl:w-96 order-2 overflow-y-auto no-scrollbar liquid-glass-strong rounded-r-2xl rounded-l-none border-l-0 p-4 md:p-5 lg:p-6">
             <BentoGrid />
           </div>
+
         </div>
       </div>
 
