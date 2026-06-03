@@ -170,25 +170,8 @@ export default function ProfilePage() {
     { label: "About", id: "About" },
   ];
 
-  // Bento grid section. `mobile` controls hiding desktop-only widgets on mobile.
-  const BentoGrid = ({ mobile = false }: { mobile?: boolean }) => (
-    <div className="space-y-3">
-      {!mobile && <SocialIcons />}
-      <div className="grid grid-cols-2 gap-3" style={{ gridAutoRows: "minmax(0, 1fr)" }}>
-        <div className="col-span-1 row-span-1 aspect-square">
-          <WeatherWidget />
-        </div>
-        <div className="col-span-1 row-span-2">
-          <MusicPlayer />
-        </div>
-        <div className="col-span-1 row-span-1">
-          <DiscordActivity />
-        </div>
-      </div>
-      {!mobile && <FeaturedProjects />}
-      {!mobile && <DigitalClock />}
-    </div>
-  );
+
+
 
   return (
     <div className="h-screen overflow-hidden bento-bg">
