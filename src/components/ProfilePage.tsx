@@ -1,4 +1,4 @@
-import { memo, useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Youtube, Search, ExternalLink, Mail, AtSign, Copy, Check } from "lucide-react";
 import WeatherWidget from "./WeatherWidget";
 import MusicPlayer from "./MusicPlayer";
@@ -6,6 +6,7 @@ import DiscordActivity from "./DiscordActivity";
 import SocialIcons from "./SocialIcons";
 import FeaturedProjects from "./FeaturedProjects";
 import DigitalClock from "./DigitalClock";
+import { HoverBorderGradient } from "./ui/hover-border-gradient";
 import bannerImg from "@/assets/banner.png";
 import design1 from "@/assets/projects/design-1.png";
 import design2 from "@/assets/projects/design-2.png";
@@ -97,63 +98,7 @@ function TextReveal({ text, className }: { text: string; className?: string }) {
   );
 }
 
-const LiveWidgets = memo(function LiveWidgets() {
-  return (
-    <aside className="live-widgets-shell order-2 lg:h-full overflow-visible lg:overflow-y-auto pr-0 lg:pr-1 no-scrollbar">
-      <div className="space-y-3">
-        <div className="hidden lg:block">
-          <SocialIcons />
-        </div>
-        <div className="grid grid-cols-2 gap-3" style={{ gridAutoRows: "minmax(0, 1fr)" }}>
-          <div className="col-span-1 row-span-1 aspect-square">
-            <WeatherWidget />
-          </div>
-          <div className="col-span-1 row-span-2">
-            <MusicPlayer />
-          </div>
-          <div className="col-span-1 row-span-1">
-            <DiscordActivity />
-          </div>
-        </div>
-        <FeaturedProjects />
-        <DigitalClock />
-      </div>
-    </aside>
-  );
-});
-
 export default function ProfilePage() {
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
-
-  return (
-    <div className="min-h-screen lg:h-screen overflow-y-auto lg:overflow-hidden bento-bg">
-      <div className="relative max-w-6xl mx-auto px-4 py-4 min-h-screen lg:h-full">
-        <div className="liquid-glass-strong rounded-2xl p-3 md:p-4 lg:h-[calc(100vh-2rem)]">
-          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_24rem] gap-3 h-full">
-            <ProfileCard onSelectImage={setSelectedImage} />
-            <LiveWidgets />
-          </div>
-        </div>
-      </div>
-
-      {selectedImage && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-background/90 backdrop-blur-sm p-4"
-          onClick={() => setSelectedImage(null)}
-        >
-          <img
-            src={selectedImage}
-            alt="Design preview"
-            className="max-w-full max-h-[90vh] rounded-xl object-contain"
-            onClick={(e) => e.stopPropagation()}
-          />
-        </div>
-      )}
-    </div>
-  );
-}
-
-function ProfileCard({ onSelectImage }: { onSelectImage: (image: string) => void }) {
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
   const [decorationUrl, setDecorationUrl] = useState<string | null>(null);
   const [discordStatus, setDiscordStatus] = useState<string>("offline");
@@ -162,6 +107,7 @@ function ProfileCard({ onSelectImage }: { onSelectImage: (image: string) => void
   const [searchQuery, setSearchQuery] = useState("");
   const [showSearch, setShowSearch] = useState(false);
   const [searchClosing, setSearchClosing] = useState(false);
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState(false);
 
   const closeSearch = () => {
@@ -224,9 +170,35 @@ function ProfileCard({ onSelectImage }: { onSelectImage: (image: string) => void
     { label: "About", id: "About" },
   ];
 
+  // Bento grid section. `mobile` controls hiding desktop-only widgets on mobile.
+  const BentoGrid = ({ mobile = false }: { mobile?: boolean }) => (
+    <div className="space-y-3">
+      {!mobile && <SocialIcons />}
+      <div className="grid grid-cols-2 gap-3" style={{ gridAutoRows: "minmax(0, 1fr)" }}>
+        <div className="col-span-1 row-span-1 aspect-square">
+          <WeatherWidget />
+        </div>
+        <div className="col-span-1 row-span-2">
+          <MusicPlayer />
+        </div>
+        <div className="col-span-1 row-span-1">
+          <DiscordActivity />
+        </div>
+      </div>
+      {!mobile && <FeaturedProjects />}
+      {!mobile && <DigitalClock />}
+    </div>
+  );
+
   return (
-    <section className="profile-card-shell rounded-xl p-3 md:p-4 lg:p-5 h-full overflow-hidden order-1">
-      <div className="h-full max-w-2xl mx-auto w-full overflow-y-auto pr-1 no-scrollbar">
+    <div className="h-screen overflow-hidden bento-bg">
+      {/* Layout */}
+      <div className="relative max-w-6xl mx-auto px-4 py-4 h-full">
+        <div className="flex flex-col lg:flex-row lg:gap-0 liquid-glass-strong rounded-2xl p-4 md:p-5 lg:p-6 h-full overflow-hidden">
+
+
+          {/* Main Profile Content - Left on desktop */}
+          <div className="flex-1 lg:pr-6 lg:border-r lg:border-border/30 max-w-2xl mx-auto lg:mx-0 w-full order-1 overflow-y-auto pr-1 no-scrollbar">
 
             {/* Banner - 17:6 aspect ratio (e.g. 680x240), subtle white border */}
             <div className="w-full overflow-hidden rounded-xl border border-white/15 aspect-[17/6]">
@@ -451,7 +423,7 @@ function ProfileCard({ onSelectImage }: { onSelectImage: (image: string) => void
                         filteredDesignProjects.map((project) => (
                           <button
                             key={project.title}
-                            onClick={() => onSelectImage(project.image)}
+                            onClick={() => setSelectedImage(project.image)}
                             className="rounded-xl overflow-hidden liquid-glass group"
                           >
                             <img
@@ -538,7 +510,34 @@ function ProfileCard({ onSelectImage }: { onSelectImage: (image: string) => void
               </div>
             </div>
 
+            {/* Mobile-only widgets — kept mounted across tab switches so animations and audio persist */}
+            <div className={`lg:hidden mt-4 ${activeTab === "Home" ? "" : "hidden"}`}>
+              <BentoGrid mobile />
+            </div>
+          </div>
+
+
+          {/* Bento Grid - side panel on desktop, stacks below on mobile */}
+          <div className="hidden lg:block lg:w-80 xl:w-96 lg:pl-6 mt-4 lg:mt-0 order-2 overflow-y-auto pr-1 no-scrollbar">
+            <BentoGrid />
+          </div>
+        </div>
       </div>
-    </section>
+
+      {/* Image Lightbox */}
+      {selectedImage && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-background/90 backdrop-blur-sm p-4"
+          onClick={() => setSelectedImage(null)}
+        >
+          <img
+            src={selectedImage}
+            alt="Design preview"
+            className="max-w-full max-h-[90vh] rounded-xl object-contain"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
+    </div>
   );
 }

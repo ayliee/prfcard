@@ -300,42 +300,22 @@
       0 0 0 0.5px rgba(255, 255, 255, 0.06);
   }
 
-  .profile-card-shell {
-    contain: paint style;
-  }
-
-  .live-widgets-shell {
-    isolation: isolate;
-    contain: layout paint style;
-    transform: translate3d(0, 0, 0);
-    will-change: transform;
-  }
-
-  /* Marquee — isolated on its own compositor layer so other repaints
-     (tab switches, text-reveal char animations) don't stutter it */
+  /* Marquee */
   .marquee {
     width: 100%;
     mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
     -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-    contain: paint layout style;
   }
   .marquee-track {
     animation: marquee-scroll 28s linear infinite;
-    will-change: transform;
-    transform: translate3d(0, 0, 0);
-    backface-visibility: hidden;
+  }
+  .marquee:hover .marquee-track,
+  .marquee-track:hover {
+    animation-play-state: paused;
   }
   @keyframes marquee-scroll {
-    from { transform: translate3d(0, 0, 0); }
-    to { transform: translate3d(-50%, 0, 0); }
-  }
-
-  /* Composite isolation for live widgets (Discord activity, etc.)
-     so their repaints don't interleave with main content animations */
-  .gpu-layer {
-    will-change: transform;
-    transform: translateZ(0);
-    contain: paint layout style;
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
   }
 
   /* Text reveal: characters fade up one by one */
