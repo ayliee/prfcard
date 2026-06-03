@@ -128,9 +128,11 @@ export default function ProfilePage() {
   return (
     <div className="min-h-screen lg:h-screen overflow-y-auto lg:overflow-hidden bento-bg">
       <div className="relative max-w-6xl mx-auto px-4 py-4 min-h-screen lg:h-full">
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_24rem] gap-4 min-h-[calc(100vh-2rem)] lg:h-full">
-          <ProfileCard onSelectImage={setSelectedImage} />
-          <LiveWidgets />
+        <div className="liquid-glass-strong rounded-2xl p-3 md:p-4 lg:h-[calc(100vh-2rem)]">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_24rem] gap-3 h-full">
+            <ProfileCard onSelectImage={setSelectedImage} />
+            <LiveWidgets />
+          </div>
         </div>
       </div>
 
