@@ -17,4 +17,8 @@ export const services: Service[] = [
     label: "Web Development",
     className: "service-pill service-pill--web",
   },
+  {
+    label: "apis",
+    className: "service-pill service-pill--apis",
+  },
 ];
