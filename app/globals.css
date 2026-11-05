@@ -441,7 +441,7 @@ a {
 
 .service-pill--uiux {
   --rotation: -58deg;
-  top: 45px;
+  top: 40px;
   left: 5px;
   min-width: 58px;
   z-index: 2;
@@ -449,7 +449,7 @@ a {
 
 .service-pill--bots {
   --rotation: -15deg;
-  top: 68px;
+  top: 74px;
   left: 43px;
   z-index: 4;
 }
@@ -462,12 +462,12 @@ a {
 }
 
 .service-pill--apis {
-  --rotation: -15deg;
+  --rotation: 15deg;
   top: 53px;
-  left: 50px;
+  left: 48px;
   min-height: 17px;
   padding: 3px 8px;
-  font-size: 7.6px;
+  font-size: 7.2px;
   z-index: 5;
 }
 

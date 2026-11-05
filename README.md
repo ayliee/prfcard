@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:3000`. Use `npm run build` and `npm run start` for the production build, or `npm run typecheck` to verify types.
+Open `http://localhost:3000`. Use `npm run build` and `npm run start` for the production build, `npm run typecheck` to verify types, or `npm run check` to run both checks in sequence.
 
 ## Responsive scaling
 
@@ -29,7 +29,7 @@ The crescent moon artwork is used as the site favicon and as the social embed im
 
 Discord and other social previews use `Ayle / Meow` as the embed title and the exact two-line description from `lib/config/embed.ts`. A cream `theme-color` produces the light left accent bar, while the square thumbnail and `twitter:card=summary` keep the image small and right-aligned in Discord.
 
-Discord caches unfurls, so append a query such as `?v=3` to the shared URL, or repost the link, after metadata changes.
+Discord caches unfurls, so append a query such as `?v=5` to the shared URL, or repost the link, after metadata changes.
 
 ## Browser restrictions
 
@@ -37,12 +37,19 @@ Discord caches unfurls, so append a query such as `?v=3` to the shared URL, or r
 
 These are deterrents, not absolute protection. A website cannot disable DevTools opened through browser menus, operating-system screenshot tools, external capture software, or browser extensions.
 
+## Code quality
+
+TypeScript runs in strict mode with unused locals and parameters rejected. `npm run check` combines the type check and production build. `.editorconfig` keeps indentation, line endings, trailing whitespace, and final newlines consistent across editors.
+
+The source is split by concern: App Router files in `app/`, reusable components grouped by role in `components/`, server-side helpers in `lib/`, and static assets in `public/`.
+
 ## Structure
 
 ```text
+.editorconfig         Consistent spacing, line endings, and final newlines
 app/                  App Router entry, metadata, global styles, and breakpoints
 components/cards/     Individual bento cards and small card pieces
-components/icons/     Brand, arrow, and globe icons
+components/icons/     Brand and arrow icons, including the website globe
 components/layout/    Portfolio grid and bento container
 components/security/  Browser shortcut and capture deterrents
 components/ui/        Reusable labels and remote image fallback
@@ -50,7 +57,7 @@ lib/api/              Lanyard and GitHub server-side data fetching
 lib/config/           Site, icon, and link-embed constants
 lib/data/             Social links, services, and tools
 lib/types/            Shared TypeScript contracts
-public/               Favicon and Apple touch icon assets
+public/               Browser favicon assets
 public/logos/         Tool logos
 public/media/         Discord fallbacks and the moon embed thumbnail
 ```
