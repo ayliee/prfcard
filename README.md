@@ -23,11 +23,13 @@ Lanyard supplies the Discord avatar and animated avatar decoration for user `544
 
 The GitHub REST API supplies the three most recently updated repositories from `github.com/ayliee`. Each preview card links to its repository. Set `GITHUB_TOKEN` in the environment to use an authenticated GitHub request when desired.
 
-## Link embeds
+## Favicon and link embeds
 
-Discord and other social previews use `Ayle / Meow` as the embed title and the exact two-line description from `lib/config/embed.ts`. A cream `theme-color` produces the light left accent bar, while a square blurred thumbnail and `twitter:card=summary` keep the image small and right-aligned in Discord.
+The crescent moon artwork is used as the site favicon and as the social embed image. Transparent `public/icon.png`, `public/favicon.ico`, and `public/apple-touch-icon.png` serve browser tabs and home-screen icons, while `public/media/moon-embed.png` places the same moon on the dark embed square.
 
-The thumbnail lives at `public/media/embed-thumbnail.png`. Discord caches unfurls, so append a query such as `?v=2` to the shared URL, or repost the link, after metadata changes.
+Discord and other social previews use `Ayle / Meow` as the embed title and the exact two-line description from `lib/config/embed.ts`. A cream `theme-color` produces the light left accent bar, while the square thumbnail and `twitter:card=summary` keep the image small and right-aligned in Discord.
+
+Discord caches unfurls, so append a query such as `?v=3` to the shared URL, or repost the link, after metadata changes.
 
 ## Browser restrictions
 
@@ -45,9 +47,10 @@ components/layout/    Portfolio grid and bento container
 components/security/  Browser shortcut and capture deterrents
 components/ui/        Reusable labels and remote image fallback
 lib/api/              Lanyard and GitHub server-side data fetching
-lib/config/           Site and link-embed constants
+lib/config/           Site, icon, and link-embed constants
 lib/data/             Social links, services, and tools
 lib/types/            Shared TypeScript contracts
+public/               Favicon and Apple touch icon assets
 public/logos/         Tool logos
-public/media/         Discord fallbacks and the link-embed thumbnail
+public/media/         Discord fallbacks and the moon embed thumbnail
 ```

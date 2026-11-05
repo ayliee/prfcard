@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { BrowserGuard } from "@/components/security/BrowserGuard";
 import { embedConfig } from "@/lib/config/embed";
+import { iconConfig } from "@/lib/config/icons";
 import "./globals.css";
 import "./responsive.css";
 
@@ -17,6 +18,27 @@ export const metadata: Metadata = {
   description: embedConfig.description,
   alternates: {
     canonical: embedConfig.url,
+  },
+  icons: {
+    icon: [
+      {
+        url: iconConfig.icon,
+        type: iconConfig.iconType,
+        sizes: iconConfig.iconSizes,
+      },
+      {
+        url: iconConfig.favicon,
+        type: iconConfig.faviconType,
+        sizes: "any",
+      },
+    ],
+    apple: [
+      {
+        url: iconConfig.apple,
+        type: iconConfig.appleType,
+        sizes: iconConfig.appleSizes,
+      },
+    ],
   },
   openGraph: {
     type: "website",
