@@ -1,0 +1,47 @@
+# Ayle Bento Portfolio
+
+A pixel-faithful dark bento portfolio built with Next.js 16 App Router, React 19, TypeScript, and Tailwind CSS 4.
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000`. Use `npm run build` and `npm run start` for the production build, or `npm run typecheck` to verify types.
+
+## Responsive scaling
+
+The page uses the requested container rule: `.bento` has `width: min(600px, 100% - 2rem)` and `margin-inline: auto`. A CSS container query scales the fixed 405 by 504 pixel reference artwork to the container width, while a viewport-height cap prevents short screens from overflowing.
+
+`app/responsive.css` retains explicit mobile, tablet, laptop, desktop, and short-landscape media queries for the height gutter. All four grid rows share the same left and right edges, including the five-tile social row.
+
+## Live data
+
+Lanyard supplies the Discord avatar and animated avatar decoration for user `544047377540186114`. The decoration is overlaid over the circular Discord profile image, with local image fallbacks if a CDN request fails.
+
+The GitHub REST API supplies the three most recently updated repositories from `github.com/ayliee`. Each preview card links to its repository. Set `GITHUB_TOKEN` in the environment to use an authenticated GitHub request when desired.
+
+## Browser restrictions
+
+`BrowserGuard` blocks common DevTools keyboard shortcuts, right-click menus, text selection, and image dragging. A `Permissions-Policy: display-capture=()` response header disables page-initiated screen capture through the browser API, and print output is suppressed.
+
+These are deterrents, not absolute protection. A website cannot disable DevTools opened through browser menus, operating-system screenshot tools, external capture software, or browser extensions.
+
+## Structure
+
+```text
+app/                  App Router entry, metadata, global styles, and breakpoints
+components/cards/     Individual bento cards and small card pieces
+components/icons/     Brand, arrow, and globe icons
+components/layout/    Portfolio grid and bento container
+components/security/  Browser shortcut and capture deterrents
+components/ui/        Reusable labels and remote image fallback
+lib/api/              Lanyard and GitHub server-side data fetching
+lib/config/           Site constants
+lib/data/             Social links, services, and tools
+lib/types/            Shared TypeScript contracts
+public/logos/         Tool logos
+public/media/         Discord avatar and decoration fallbacks
+```

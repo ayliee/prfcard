@@ -1,0 +1,41 @@
+@media (max-width: 430px) {
+  .bento {
+    --bento-height-gutter: 1.5rem;
+  }
+}
+
+@media (min-width: 431px) and (max-width: 767px) {
+  .bento {
+    --bento-height-gutter: 2rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .bento {
+    --bento-height-gutter: 2rem;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .bento {
+    --bento-height-gutter: 2rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .bento {
+    --bento-height-gutter: 2rem;
+  }
+}
+
+@media (max-height: 640px) {
+  .bento {
+    --bento-height-gutter: 1rem;
+  }
+}
+
+@media (max-height: 480px) {
+  .bento {
+    --bento-height-gutter: 0.5rem;
+  }
+}
