@@ -23,6 +23,12 @@ Lanyard supplies the Discord avatar and animated avatar decoration for user `544
 
 The GitHub REST API supplies the three most recently updated repositories from `github.com/ayliee`. Each preview card links to its repository. Set `GITHUB_TOKEN` in the environment to use an authenticated GitHub request when desired.
 
+## Link embeds
+
+Discord and other social previews use `Ayle / Meow` as the embed title and the exact two-line description from `lib/config/embed.ts`. A cream `theme-color` produces the light left accent bar, while a square blurred thumbnail and `twitter:card=summary` keep the image small and right-aligned in Discord.
+
+The thumbnail lives at `public/media/embed-thumbnail.png`. Discord caches unfurls, so append a query such as `?v=2` to the shared URL, or repost the link, after metadata changes.
+
 ## Browser restrictions
 
 `BrowserGuard` blocks common DevTools keyboard shortcuts, right-click menus, text selection, and image dragging. A `Permissions-Policy: display-capture=()` response header disables page-initiated screen capture through the browser API, and print output is suppressed.
@@ -39,9 +45,9 @@ components/layout/    Portfolio grid and bento container
 components/security/  Browser shortcut and capture deterrents
 components/ui/        Reusable labels and remote image fallback
 lib/api/              Lanyard and GitHub server-side data fetching
-lib/config/           Site constants
+lib/config/           Site and link-embed constants
 lib/data/             Social links, services, and tools
 lib/types/            Shared TypeScript contracts
 public/logos/         Tool logos
-public/media/         Discord avatar and decoration fallbacks
+public/media/         Discord fallbacks and the link-embed thumbnail
 ```
